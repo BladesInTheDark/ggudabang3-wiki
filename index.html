@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ⚠ 빌드 결과물입니다 — 이 파일을 직접 고치지 마세요.
-  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-11-26 02:56 KST)
+  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-11-30 09:18 KST)
 -->
 <html lang="ko">
 <head>
@@ -887,6 +887,43 @@ body { font-size: var(--read-text); line-height: 1.68; font-weight: 450; }
   .tbl:not(.stack) td.num { white-space: normal; }
   .tbl:not(.stack):not(.prob) td, .tbl:not(.stack):not(.prob) th { padding-inline: 3px; }
 }
+
+  /* ── 비만 단계 캐릭터 (JS 가 data-lv 0~6 로 그림) ── */
+  .fat{display:inline-block;width:44px;height:37px;vertical-align:middle;flex:0 0 auto}
+  .fat svg{width:100%;height:100%;display:block;shape-rendering:crispEdges;overflow:visible}
+  .lvcell{display:flex;align-items:center;gap:9px}
+  .lvb{display:inline-block;font-family:var(--jua);font-size:14px;line-height:1.5;border-radius:8px;padding:1px 9px;white-space:nowrap;border:1.5px solid}
+  .lvb.ok{color:#2f6b35;background:#eaf5e6;border-color:#9cc79b}
+  .lvb.l1{color:#8a5a0f;background:#fff1c9;border-color:#e2b54d}
+  .lvb.l2{color:#9a4310;background:#ffe2c6;border-color:#e8913a}
+  .lvb.l3{color:#fff;background:var(--red);border-color:var(--redD)}
+  .tbl tr.t-l3 td{background:#fde7e2}
+  .fatline{display:flex;justify-content:space-around;align-items:flex-end;gap:6px;margin:0 0 6px;padding:14px 10px 12px;
+    background:#fff6e4;border:2px dashed rgba(139,85,48,.3);border-radius:14px}
+  .fatline figure{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0}
+  .fatline .fat{width:120px;max-width:100%;height:auto;aspect-ratio:40/34}
+  @media (max-width:640px){.fatline{padding:12px 4px 10px}.fatline .lvb{font-size:12px;padding:1px 5px}}
+  .fatline figcaption{text-align:center;font-size:12.5px;color:var(--ink2);line-height:1.35}
+  .fatline figcaption .lvb{display:block;margin-bottom:3px}
+  @media (prefers-reduced-motion:no-preference){
+    .fat.wob svg{animation:wob 1.6s ease-in-out infinite;transform-origin:50% 100%}
+  }
+  @keyframes wob{0%,100%{transform:scaleX(1) scaleY(1)}50%{transform:scaleX(1.05) scaleY(.96)}}
+
+  /* 비만 수치표 정렬 */
+  .tbl.fatt{table-layout:fixed;font-variant-numeric:tabular-nums}
+  .tbl.fatt th{white-space:normal;text-align:center;vertical-align:middle;line-height:1.3}
+  .tbl.fatt th:nth-child(-n+2){text-align:left}
+  .tbl.fatt td{vertical-align:middle;text-align:center;white-space:nowrap}
+  .tbl.fatt td:nth-child(-n+2){text-align:left}
+  .tbl.fatt td.num small{display:block;font-size:12px;color:var(--ink2);line-height:1.2}
+  @media (max-width:640px){
+    .tbl.fatt{table-layout:auto}
+    .tbl.fatt td,.tbl.fatt td:nth-child(-n+2){text-align:left;white-space:normal}
+    .tbl.fatt th br{display:none}
+    .tbl.fatt td.num small{display:inline;margin-left:6px}
+  }
+  .fatcap{margin:0 0 16px;text-align:right;font-size:12.5px;color:var(--ink2)}
 </style>
 <style>
 .topbar [data-tab="home"] { --tab-glyph: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%234b3527%22%20stroke-width=%221.65%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%3E%3Cpath%20fill=%22%23d58b4d%22%20d=%22M4%2010h16v11H4z%22/%3E%3Cpath%20fill=%22%23aa5140%22%20d=%22M2%2010%2012%202l10%208-2%202-8-6-8%206z%22/%3E%3Cpath%20fill=%22%23fff1bd%22%20d=%22M9%2021v-8h6v8%22/%3E%3C/svg%3E"); }
@@ -1270,8 +1307,31 @@ body:not(.is-home) .mini { min-width: 0; }
           <p class="note">요리는 대부분 칼로리가 높아요 — 섭취 권장 요리를 빼면 <b>허기 2칸 · 칼로리 3칸</b>. <a class="go" data-go="life" href="#life">요리 표 보기</a></p>
         </div>
       </div>
+      <div class="row full">
+        <div class="lab"><span class="no">02</span><h3>단계별 수치</h3><span class="sub">칼로리 칸마다 달라져요</span></div>
+        <div class="body">
+          <div class="fatline" aria-label="칼로리에 따른 체형 변화">
+            <figure><span class="fat" data-lv="0"></span><figcaption><span class="lvb ok">보통</span>1~4칸</figcaption></figure>
+            <figure><span class="fat" data-lv="2"></span><figcaption><span class="lvb l1">경도비만</span>5~6칸</figcaption></figure>
+            <figure><span class="fat" data-lv="4"></span><figcaption><span class="lvb l2">중등도 비만</span>7~8칸</figcaption></figure>
+            <figure><span class="fat" data-lv="6"></span><figcaption><span class="lvb l3">고도 비만</span>9~10칸</figcaption></figure>
+          </div>
+          <p class="fatcap">※ 이미지는 이해를 돕기 위한 예시입니다.</p>
+          <div class="tblw"><table class="tbl wide stack fatt">
+            <colgroup><col style="width:9%"><col style="width:23%"><col style="width:13%"><col style="width:10%"><col style="width:10%"><col style="width:13%"><col style="width:22%"></colgroup>
+            <tr><th>칼로리</th><th>단계</th><th>충돌 폭</th><th>이동속도</th><th>점프 힘</th><th>실제 점프 높이</th><th>연속 달리기 제한<br>→ 재걷기</th></tr>
+            <tr><td class="k">1~4칸</td><td><span class="lvcell"><span class="fat" data-lv="0"></span><span class="lvb ok">비만 효과 없음</span></span></td><td class="num">0.60블록</td><td class="num">100%</td><td class="num">100%</td><td class="num">약 1.25블록</td><td>비만 제한 없음</td></tr>
+            <tr><td class="k">5칸</td><td><span class="lvcell"><span class="fat" data-lv="1"></span><span class="lvb l1">경도비만</span></span></td><td class="num"><span>0.69블록<small>+15%</small></span></td><td class="num">95%</td><td class="num">97%</td><td class="num">1.19블록</td><td>15초 → 2초</td></tr>
+            <tr><td class="k">6칸</td><td><span class="lvcell"><span class="fat" data-lv="2"></span><span class="lvb l1">경도비만</span></span></td><td class="num"><span>0.78블록<small>+30%</small></span></td><td class="num">90%</td><td class="num">94%</td><td class="num">1.13블록</td><td>13초 → 3초</td></tr>
+            <tr><td class="k">7칸</td><td><span class="lvcell"><span class="fat" data-lv="3"></span><span class="lvb l2">중등도 비만</span></span></td><td class="num"><span>0.87블록<small>+45%</small></span></td><td class="num">85%</td><td class="num">91%</td><td class="num">1.07블록</td><td>11초 → 4초</td></tr>
+            <tr><td class="k">8칸</td><td><span class="lvcell"><span class="fat" data-lv="4"></span><span class="lvb l2">중등도 비만</span></span></td><td class="num"><span>0.96블록<small>+60%</small></span></td><td class="num">80%</td><td class="num">88%</td><td class="num">1.01블록</td><td>9초 → 5초</td></tr>
+            <tr class="t-l3"><td class="k">9칸</td><td><span class="lvcell"><span class="fat" data-lv="5"></span><span class="lvb l3">고도 비만</span></span></td><td class="num"><span>1.05블록<small>+75%</small></span></td><td class="num">75%</td><td class="num">85%</td><td class="num">0.95블록</td><td>7초 → 6초</td></tr>
+            <tr class="t-l3"><td class="k">10칸</td><td><span class="lvcell"><span class="fat" data-lv="6"></span><span class="lvb l3">고도 비만 · 최대</span></span></td><td class="num"><span>1.14블록<small>+90%</small></span></td><td class="num">70%</td><td class="num">82%</td><td class="num">0.89블록</td><td>5초 → 7초</td></tr>
+          </table></div>
+        </div>
+      </div>
       <div class="row">
-        <div class="lab"><span class="no">02</span><h3>칼로리 줄이기</h3></div>
+        <div class="lab"><span class="no">03</span><h3>칼로리 줄이기</h3></div>
         <div class="body">
           <dl class="dl">
             <dt>소화제</dt><dd>먹는 즉시 칼로리 <b>4칸</b> 삭제 <span class="src">자판기 1꾸몬 · 가챠샵</span></dd>
@@ -1282,7 +1342,7 @@ body:not(.is-home) .mini { min-width: 0; }
         </div>
       </div>
       <div class="row">
-        <div class="lab"><span class="no">03</span><h3>산스장</h3><span class="sub">로비 운동 시설</span></div>
+        <div class="lab"><span class="no">04</span><h3>산스장</h3><span class="sub">로비 운동 시설</span></div>
         <div class="body">
           <p>로비 산스장 <b>중앙 오픈 구역</b>에서 자유롭게 운동할 수 있어요. 유저 API <b>444</b>(산스장 5분)로 끌려온 사람은 <b>갇힌 구역 안에서만</b> 움직일 수 있고, 칼로리를 일정량 태울 때마다 남은 시간이 줄어요.</p>
           <p style="margin-top:12px"><b>미니게임</b> <span class="soon">추후 공개</span></p>
@@ -1848,6 +1908,28 @@ body:not(.is-home) .mini { min-width: 0; }
   document.querySelectorAll('.tbl.stack').forEach(function(tb){
     var rows=tb.rows, hd=[].map.call(rows[0].cells, function(c){ return c.textContent.trim(); });
     for(var r=1;r<rows.length;r++) [].forEach.call(rows[r].cells, function(c,i){ c.setAttribute('data-th', hd[i]||''); });
+  });
+
+  /* ── 비만 단계 캐릭터: data-lv 0(보통) ~ 6(최대), 몸통이 3px 씩 넓어짐 ── */
+  document.querySelectorAll('.fat[data-lv]').forEach(function(el){
+    var lv=Math.max(0,Math.min(6,parseInt(el.getAttribute('data-lv'),10)||0));
+    var W=36, c=W/2, bw=8+lv*3, x0=c-bw/2, lw=3+Math.ceil(lv/2), hw=lv>=4?10:8, hx=c-hw/2, b=lv>=2?1:0, r=[];
+    function R(x,y,w,h,f){ r.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>'); }
+    R(c-lw,21,lw,9,'#4a5d8a'); R(c,21,lw,9,'#3e4f78');                 /* 다리 */
+    R(c-lw,29,lw,2,'#3a2314'); R(c,29,lw,2,'#3a2314');                 /* 신발 */
+    R(x0-3-b,10,3,4,'#b02c25'); R(x0+bw+b,10,3,4,'#b02c25');           /* 소매 */
+    R(x0-3-b,14,3,5,'#e9b48a'); R(x0+bw+b,14,3,5,'#e9b48a');           /* 손 */
+    if(b){ R(x0-1,12,1,8,'#c8372d'); R(x0+bw,12,1,8,'#c8372d'); }        /* 옆구리 */
+    R(x0,9,bw,12+(lv>=3?1:0),'#c8372d');                               /* 몸통 */
+    if(lv>=1) R(x0+2,13,bw-4,6+(lv>=3?2:0)-(lv<2?2:0),'#e0493b');      /* 배 */
+    if(lv>=4) R(x0+3,20,bw-6,2,'#e0493b');                             /* 처진 배 */
+    R(x0,20+(lv>=3?1:0),bw,1,'#5e341c');                               /* 허리띠 */
+    R(hx,1,hw,8,'#e9b48a'); R(hx,1,hw,2,'#5e341c'); R(hx,3,1,2,'#5e341c'); R(hx+hw-1,3,1,2,'#5e341c'); /* 머리 */
+    R(c-3,5,1,1,'#2a1a10'); R(c+2,5,1,1,'#2a1a10');                    /* 눈 */
+    if(lv>=3){ R(hx,6,1,1,'#f0907c'); R(hx+hw-1,6,1,1,'#f0907c'); }     /* 볼 */
+    if(lv>=5){ R(hx+hw+1,2,1,2,'#8fd0f5'); R(hx+hw+1,4,2,1,'#8fd0f5'); } /* 땀 */
+    el.innerHTML='<svg viewBox="-2 -1 '+(W+4)+' 34" aria-hidden="true">'+r.join('')+'</svg>';
+    if(lv>=5) el.classList.add('wob');
   });
 
   /* ── 10칸 게이지 ── */
