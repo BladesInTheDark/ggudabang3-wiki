@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ⚠ 빌드 결과물입니다 — 이 파일을 직접 고치지 마세요.
-  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-05 17:21 KST)
+  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-05 18:19 KST)
 -->
 <html lang="ko">
 <head>
@@ -261,6 +261,12 @@
   .hud .gb em{font-style:normal;font-size:10.5px;width:30px;color:#f3d9a6}
   .nb{display:inline-flex;width:15px;height:15px;border-radius:50%;flex:0 0 auto;align-items:center;justify-content:center;margin-left:5px;
     background:var(--gold);color:var(--ink);font-size:10px;font-weight:800;line-height:1}
+  /* 화면 보는 법 — 그림(img/hud.*.webp) + 번호 */
+  .hudwrap.pic{grid-template-columns:minmax(0,1fr);gap:16px}
+  .hudimg{position:relative;margin:0;max-width:640px;width:100%}
+  .hudimg img{display:block;width:100%;height:auto}
+  .hudimg .nb{position:absolute;margin:0;width:22px;height:22px;font-size:12px;transform:translate(-50%,-50%);box-shadow:0 1px 3px rgba(0,0,0,.35);border:1.5px solid #9a5b12}
+  .hudimg figcaption{font-size:12px;color:var(--ink2);margin-top:6px}
   .legend{list-style:none;counter-reset:lg;display:grid;gap:9px}
   .legend li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:14.5px;line-height:1.6}
   .legend li::before{counter-increment:lg;content:counter(lg);width:22px;height:22px;margin-top:1px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -1223,25 +1229,26 @@ body:not(.is-home) .mini { min-width: 0; }
       <div class="row">
         <div class="lab"><span class="no">02</span><h3>화면 보는 법</h3><span class="sub">왼쪽 위 내 정보</span></div>
         <div class="body">
-          <div class="hudwrap">
-            <div class="screen" data-bg="hero" role="img" aria-label="게임 화면 왼쪽 위 내 정보 예시">
-              <div class="hud">
-                <div class="face"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><rect width="8" height="8" fill="#e8b88a"/><rect width="8" height="2" fill="#5a3a22"/><rect y="2" width="1" height="1" fill="#5a3a22"/><rect x="7" y="2" width="1" height="1" fill="#5a3a22"/><rect x="1" y="4" width="1" height="1" fill="#fff"/><rect x="2" y="4" width="1" height="1" fill="#3b4a8a"/><rect x="5" y="4" width="1" height="1" fill="#3b4a8a"/><rect x="6" y="4" width="1" height="1" fill="#fff"/><rect x="3" y="6" width="2" height="1" fill="#9c5a3c"/></svg></div>
-                <div class="nick">닉네임<span class="nb">2</span></div>
-                <div class="money"><i class="coin"></i>10<span class="nb">3</span></div>
-                <div class="dg">도감 19(9)/26<span class="nb">4</span></div>
-                <div class="gb"><em>칼로리</em><span class="gauge cal sm" data-v="4"></span><span class="nb">5</span></div>
-                <div class="gb"><em>온기</em><span class="gauge warm sm" data-v="7"></span><span class="nb">6</span></div>
-              </div>
-              <span class="cap">화면 예시</span>
-            </div>
+          <div class="hudwrap pic">
+            <figure class="hudimg">
+              <img src="img/hud.000fff3e10.webp" width="1100" height="472" loading="lazy" decoding="async" alt="게임 화면의 내 정보 창 예시: 스킨 얼굴, 닉네임 꾸다방, 꾸몬 1,234, 도감 19(9)/26, 남은 도감 7, 칼로리 10칸, 온기 10칸">
+              <span class="nb" style="left:7.6%;top:18%">1</span>
+              <span class="nb" style="left:23.2%;top:20.5%">2</span>
+              <span class="nb" style="left:23.2%;top:36%">3</span>
+              <span class="nb" style="left:47%;top:21.5%">4</span>
+              <span class="nb" style="left:81.2%;top:21.5%">5</span>
+              <span class="nb" style="left:11.8%;top:59%">6</span>
+              <span class="nb" style="left:11.8%;top:74.5%">7</span>
+              <figcaption>※ 이미지는 이해를 돕기 위한 예시입니다.</figcaption>
+            </figure>
             <ol class="legend">
-              <li><span><b>스킨 얼굴</b> — 왼쪽 위 2×2 칸</span></li>
+              <li><span><b>스킨 얼굴</b></span></li>
               <li><span><b>닉네임</b></span></li>
               <li><span><b>보유 꾸몬</b></span></li>
               <li><span><b>도감</b> — 총 제출(실드) / 총 목표. 예) 19(9)/26 = 총 제출 19 · 실드 9 · 총 목표 26</span></li>
+              <li><span><b>남은 도감</b> — 아직 내야 하는 도감 수. 예) 26 − 19 = 7. 감소 제한 개수와 같아지면 숫자가 빨간색으로 바뀌어요.</span></li>
               <li><span><b>칼로리</b> 게이지 10칸 <a class="go" data-go="survive" href="#survive">생존</a></span></li>
-              <li><span><b>온기</b> 게이지 10칸 — 맨 아래</span></li>
+              <li><span><b>온기</b> 게이지 10칸</span></li>
             </ol>
           </div>
         </div>
@@ -2486,6 +2493,10 @@ body:not(.is-home) .mini { min-width: 0; }
   });
 })();
 
+/* 이미지 캐시(sw.js) — img/ 그림을 한 번 받으면 다시 안 받게 */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
 </script>
 </body>
 </html>
