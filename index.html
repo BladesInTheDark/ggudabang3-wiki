@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ⚠ 빌드 결과물입니다 — 이 파일을 직접 고치지 마세요.
-  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-06 17:56 KST)
+  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-06 18:03 KST)
 -->
 <html lang="ko">
 <head>
@@ -1118,6 +1118,55 @@ body:not(.is-home) .mini { min-width: 0; }
   :root[data-font-step="2"] .tblw:has(> .prob) { margin-inline: -10px; }
 }
 
+
+/* ═══ 찾아보기 (홈 검색 · 위키 지도) ═══ */
+.fsearch input{font-size:16px;padding:11px 14px;border-width:2.5px}
+.fhint{font-size:13.5px;color:var(--ink2);margin:2px 0 14px}
+.sres{list-style:none;margin:4px 0 16px;display:grid;gap:8px}
+.sres li button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;background:#fff;border:1.5px solid #e2c08e;border-radius:10px;padding:9px 13px}
+.sres li button:hover,.sres li button:focus-visible{border-color:var(--red);background:#fffaf1}
+.sres .sp{display:block;font-size:12px;color:var(--ink2);margin-bottom:2px}
+.sres .st{display:block;font-family:var(--jua);font-size:16.5px;color:var(--ink);line-height:1.35}
+.sres .ss{display:block;font-size:13.5px;color:#5a4636;line-height:1.55;margin-top:2px}
+.sres mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
+.sres .none{font-size:14px;color:var(--ink2);padding:6px 2px}
+.wmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:12px}
+.wcard{background:#fffaf1;border:2px solid #e2c08e;border-radius:12px;padding:12px 14px}
+.wcard h4{margin:0 0 6px}
+.wcard h4 button{all:unset;cursor:pointer;font-family:var(--jua);font-size:18px;color:var(--redD)}
+.wcard h4 button:hover{text-decoration:underline}
+.wcard dl{margin:0}
+.wcard dt{margin-top:7px}
+.wcard dt button{all:unset;cursor:pointer;font-weight:800;font-size:14.5px;color:var(--ink)}
+.wcard dd{margin:2px 0 0;font-size:13px;line-height:1.7;color:var(--ink2)}
+.wcard dd button{all:unset;cursor:pointer;border-bottom:1px dotted #c9a06a}
+.wcard button:hover{color:var(--red)}
+.wcard button:focus-visible,.sres button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,30%{background:#ffe08a;box-shadow:0 0 0 4px #ffe08a}100%{background:transparent;box-shadow:0 0 0 0 transparent}}
+.fab-search{position:fixed;right:16px;bottom:16px;z-index:50;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;
+  background:var(--red);color:#fff;font-family:var(--jua);font-size:16px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.35);border:2px solid #fff}
+.fab-search span{font-size:20px;line-height:1}
+body.is-home .fab-search{display:none}
+/* ═══ 도감 등급표 ═══ */
+.ladder{display:grid;gap:8px}
+details.grade{border:2px solid var(--gc,#e2c08e);border-radius:12px;background:#fffaf1}
+details.grade summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:6.2em minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:10px 14px}
+details.grade summary::-webkit-details-marker{display:none}
+details.grade .stars{color:var(--gc);font-size:17px;letter-spacing:-1px;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+details.grade .gn{font-family:var(--jua);font-size:17px;color:var(--ink)}
+details.grade .gn small{display:block;font-family:inherit;font-size:12.5px;color:var(--ink2);font-weight:400}
+details.grade em{font-style:normal;font-weight:800;font-size:14px;color:var(--ink);background:#fff;border:1.5px solid var(--gc);border-radius:999px;padding:2px 10px;white-space:nowrap}
+details.grade .ar{color:var(--ink2);transition:transform .15s}
+details.grade[open] .ar{transform:rotate(180deg)}
+details.grade .gitems{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 14px;max-height:420px;overflow:auto}
+details.grade .gitems .chip{font-size:13px;padding:2px 9px}
+details.grade .gitems .chip.hit{background:#ffe08a;border-color:var(--goldD)}
+details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{--gc:#2f6fc0} details.grade.g4{--gc:#e0832f} details.grade.g5{--gc:#c8372d} details.grade.gx{--gc:#cfc6bc;background:#f7f2ea}
+@media (max-width:560px){
+  details.grade summary{grid-template-columns:minmax(0,1fr) auto auto;row-gap:2px}
+  details.grade .stars{grid-column:1/-1}
+}
 </style>
 </head>
 <body class="is-home">
@@ -1196,6 +1245,16 @@ body:not(.is-home) .mini { min-width: 0; }
           </dl>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="win" id="finder">
+    <div class="win-head"><i class="lamp"></i><div class="plaque"><h2>찾아보기</h2><span class="rib">어디에 뭐가 있나</span></div><i class="lamp"></i></div>
+    <div class="win-body">
+      <div class="rsearch fsearch"><input type="search" id="siteQ" placeholder="궁금한 단어를 넣어 보세요 (예: 배달부, 장독대, 핫팩, 겉날개)" aria-label="위키 전체 검색" autocomplete="off"><span id="siteN"></span></div>
+      <ol class="sres" id="siteRes" hidden></ol>
+      <p class="fhint" id="siteHint">레시피 · 도감 아이템 이름도 찾을 수 있어요. 아래 지도에서 바로 가도 돼요.</p>
+      <div class="wmap" id="wmap"></div>
     </div>
   </div>
 
@@ -1433,6 +1492,21 @@ body:not(.is-home) .mini { min-width: 0; }
             <li>땅을 포함한 <b>모든 아이템이 삭제</b>돼요.</li>
             <li>다시 들어오려면 <b>입주비를 다시 내고</b> 입장 — 기존 기록은 지워지고 시작 보상을 1번 다시 받아요.</li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="win" id="dexwin">
+    <div class="win-head"><i class="lamp"></i><div class="plaque"><h2>도감 등급표</h2><span class="rib">별이 많을수록 귀해요</span></div><i class="lamp"></i></div>
+    <div class="win-body">
+      <p class="intro">도감 아이템은 <b>별 개수</b>로 난이도를 나눠요. 등급이 높을수록 아이템 1개당 <b>목표 개수</b>가 적어져요. 등급을 누르면 그 등급의 <b>아이템 전체 목록</b>이 열려요.</p>
+      <div class="row full">
+        <div class="lab"><span class="no">01</span><h3>등급별 목록</h3><span class="sub" id="dexTotal"></span></div>
+        <div class="body">
+          <div class="rsearch"><input type="search" id="dexQ" placeholder="아이템 이름으로 찾기 (예: 겉날개, 김치, 음반)" aria-label="도감 아이템 검색" autocomplete="off"><span id="dexN"></span></div>
+          <div class="ladder" id="dexLadder"></div>
+          <p class="note">목록 기준: 마인크래프트 <b>1.26.3</b> · 운영진 도감 정리 시트(2026-12-06). ‘도감 제외’는 도감에 나오지 않는 아이템이에요.</p>
         </div>
       </div>
     </div>
@@ -2252,6 +2326,8 @@ body:not(.is-home) .mini { min-width: 0; }
 </section>
 </main>
 
+<a class="fab-search" href="#home" id="fabSearch" aria-label="위키 검색으로 가기"><span aria-hidden="true">⌕</span> 검색</a>
+
 <footer>
   <b>꾸다방 3 위키</b><br>
   내용 기준: 꾸다방3 통합 기획서 · 운영자 확인 (2026-12-05)
@@ -2589,6 +2665,180 @@ body:not(.is-home) .mini { min-width: 0; }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
+</script>
+<script>
+/* ═══ 도감 등급표 — 목록은 build.py 가 src/dex.json 에서 넣음 ═══ */
+(function(){
+  var DEX={"1":["가문비나무","가문비나무 계단","가문비나무 다락문","가문비나무 매다는 표지판","가문비나무 묘목","가문비나무 문","가문비나무 반 블록","가문비나무 버튼","가문비나무 보트","가문비나무 선반","가문비나무 압력판","가문비나무 울타리","가문비나무 울타리 문","가문비나무 원목","가문비나무 잎","가문비나무 판자","가문비나무 표지판","갈색 버섯","갈색 염료","갑옷 거치대","거미 눈","거친 흙","검은색 염료","구리 격자","구리 랜턴","구리 블록","구리 사슬","구리 원석","구리 전구","구리 조각","구리 주괴","구리 창살","구리 횃불","그릇","금 간 석재 벽돌","금 간 심층암 벽돌","금 간 심층암 타일","금 간 윤나는 흑암 벽돌","금 원석","금 조각","금 주괴","깎인 구리","깎인 구리 계단","깎인 구리 반 블록","껍질 벗긴 가문비나무","껍질 벗긴 가문비나무 원목","껍질 벗긴 대나무 블록","껍질 벗긴 뒤틀린 균사","껍질 벗긴 뒤틀린 자루","껍질 벗긴 맹그로브나무","껍질 벗긴 맹그로브나무 원목","껍질 벗긴 벚나무","껍질 벗긴 벚나무 원목","껍질 벗긴 아카시아나무","껍질 벗긴 아카시아나무 원목","껍질 벗긴 자작나무","껍질 벗긴 자작나무 원목","껍질 벗긴 정글나무","껍질 벗긴 정글나무 원목","껍질 벗긴 진홍빛 균사","껍질 벗긴 진홍빛 자루","껍질 벗긴 짙은 참나무","껍질 벗긴 짙은 참나무 원목","껍질 벗긴 참나무","껍질 벗긴 참나무 원목","껍질 벗긴 창백한 참나무","껍질 벗긴 창백한 참나무 원목","껍질 벗긴 포플러나무","껍질 벗긴 포플러나무 원목","꽃 핀 진달래","꽃 핀 진달래 잎","낙엽","네더 석영","네더랙","노란색 염료","노란색 포플러나무 잎","녹슨 구리","녹슨 구리 격자","눈덩이","다이아몬드","단단한 진흙","대나무","대나무 계단","대나무 다락문","대나무 뗏목","대나무 매다는 표지판","대나무 모자이크","대나무 모자이크 계단","대나무 모자이크 반 블록","대나무 문","대나무 반 블록","대나무 버튼","대나무 블록","대나무 선반","대나무 압력판","대나무 울타리","대나무 울타리 문","대나무 판자","대나무 표지판","덤불","덩굴","데이지","돌","돌 계단","돌 반 블록","돌 버튼","돌 압력판","뒤틀린 계단","뒤틀린 균","뒤틀린 균사","뒤틀린 네사체","뒤틀린 다락문","뒤틀린 매다는 표지판","뒤틀린 문","뒤틀린 반 블록","뒤틀린 버튼","뒤틀린 뿌리","뒤틀린 사마귀 블록","뒤틀린 선반","뒤틀린 압력판","뒤틀린 울타리","뒤틀린 울타리 문","뒤틀린 자루","뒤틀린 판자","뒤틀린 표지판","들꽃","뜬 눈망울꽃","라일락","랜턴","레드스톤 가루","레드스톤 블록","레드스톤 횃불","레버","마른 덤불","막대기","말린 켈프","말린 켈프 블록","매끄러운 돌","매끄러운 돌 반 블록","매달린 뿌리","맹그로브나무","맹그로브나무 계단","맹그로브나무 다락문","맹그로브나무 매다는 표지판","맹그로브나무 문","맹그로브나무 반 블록","맹그로브나무 버튼","맹그로브나무 보트","맹그로브나무 뿌리","맹그로브나무 선반","맹그로브나무 압력판","맹그로브나무 울타리","맹그로브나무 울타리 문","맹그로브나무 원목","맹그로브나무 잎","맹그로브나무 주아","맹그로브나무 판자","맹그로브나무 표지판","먹물 주머니","모닥불","모란","모래","민들레","밀랍칠한 구리 격자","밀랍칠한 구리 블록","밀랍칠한 깎인 구리","밀랍칠한 깎인 구리 계단","밀랍칠한 깎인 구리 반 블록","밀랍칠한 산화된 구리","밀랍칠한 산화된 구리 격자","밀랍칠한 산화된 구리 다락문","밀랍칠한 산화된 구리 랜턴","밀랍칠한 산화된 깎인 구리","밀랍칠한 산화된 깎인 구리 계단","밀랍칠한 산화된 깎인 구리 반 블록","밀랍칠한 조각된 구리","반딧불이 덤불","발광 먹물 주머니","발광 열매","발광석 가루","방해석","벚나무","벚나무 계단","벚나무 다락문","벚나무 매다는 표지판","벚나무 묘목","벚나무 문","벚나무 반 블록","벚나무 버튼","벚나무 보트","벚나무 선반","벚나무 압력판","벚나무 울타리","벚나무 울타리 문","벚나무 원목","벚나무 잎","벚나무 판자","벚나무 표지판","보라색 염료","복어","부싯돌","부싯돌과 부시","분홍 꽃잎","분홍색 염료","분홍색 튤립","불우렁쉥이","붉은 관목","붉은 네더 벽돌","붉은 네더 벽돌 계단","붉은 네더 벽돌 담장","붉은 네더 벽돌 반 블록","붉은 모래","붉은 사암","붉은 사암 계단","붉은 사암 담장","붉은 사암 반 블록","비계","비트","비트 씨앗","빨간색 염료","빨간색 튤립","빨간색 포플러나무 잎","뼈 블록","뼛가루","뾰족한 점적석","뿌리내린 흙","사다리","사암","사암 계단","사암 담장","사암 반 블록","사탕수수","산화된 구리","산화된 구리 격자","산화된 깎인 구리","산화된 깎인 구리 계단","산화된 깎인 구리 반 블록","상자","상자가 실린 가문비나무 보트","상자가 실린 대나무 뗏목","상자가 실린 맹그로브나무 보트","상자가 실린 벚나무 보트","상자가 실린 아카시아나무 보트","상자가 실린 자작나무 보트","상자가 실린 정글나무 보트","상자가 실린 짙은 참나무 보트","상자가 실린 참나무 보트","상자가 실린 창백한 참나무 보트","상자가 실린 포플러나무 보트","석영 계단","석영 기둥","석영 반 블록","석영 벽돌","석영 블록","석재 벽돌","석재 벽돌 계단","석재 벽돌 담장","석재 벽돌 반 블록","석탄","석탄 블록","선반 버섯","선애기별꽃","선인장","선인장 꽃","설탕","섬록암","섬록암 계단","섬록암 담장","섬록암 반 블록","솔","수레국화","수련잎","수지 덩어리","숫돌","숯","실","심층암","심층암 벽돌","심층암 벽돌 계단","심층암 벽돌 담장","심층암 벽돌 반 블록","심층암 조약돌","심층암 조약돌 계단","심층암 조약돌 담장","심층암 조약돌 반 블록","심층암 타일","심층암 타일 계단","심층암 타일 담장","심층암 타일 반 블록","썩은 살점","아르마딜로 인갑","아카시아나무","아카시아나무 계단","아카시아나무 다락문","아카시아나무 매다는 표지판","아카시아나무 묘목","아카시아나무 문","아카시아나무 반 블록","아카시아나무 버튼","아카시아나무 보트","아카시아나무 선반","아카시아나무 압력판","아카시아나무 울타리","아카시아나무 울타리 문","아카시아나무 원목","아카시아나무 잎","아카시아나무 판자","아카시아나무 표지판","안산암","안산암 계단","안산암 담장","안산암 반 블록","알리움","약간 녹슨 구리","약간 녹슨 구리 격자","약간 녹슨 깎인 구리","약간 녹슨 깎인 구리 계단","약간 녹슨 깎인 구리 반 블록","양귀비","얼음","에메랄드","연두색 염료","영혼 모닥불","영혼 모래","영혼 횃불","영혼 흙","유리","유리병","유리판","윤나는 섬록암","윤나는 섬록암 계단","윤나는 섬록암 반 블록","윤나는 심층암","윤나는 심층암 계단","윤나는 심층암 담장","윤나는 심층암 반 블록","윤나는 안산암","윤나는 안산암 계단","윤나는 안산암 반 블록","윤나는 응회암","윤나는 응회암 계단","윤나는 응회암 담장","윤나는 응회암 반 블록","윤나는 현무암","윤나는 화강암","윤나는 화강암 계단","윤나는 화강암 반 블록","윤나는 흑암","윤나는 흑암 계단","윤나는 흑암 담장","윤나는 흑암 반 블록","윤나는 흑암 버튼","윤나는 흑암 벽돌","윤나는 흑암 벽돌 계단","윤나는 흑암 벽돌 담장","윤나는 흑암 벽돌 반 블록","윤나는 흑암 압력판","은방울꽃","응회암","응회암 계단","응회암 담장","응회암 반 블록","응회암 벽돌","응회암 벽돌 계단","응회암 벽돌 담장","응회암 벽돌 반 블록","이끼 바닥","이끼 블록","이름표","자갈","자석석","자수정 블록","자작나무","자작나무 계단","자작나무 다락문","자작나무 매다는 표지판","자작나무 묘목","자작나무 문","자작나무 반 블록","자작나무 버튼","자작나무 보트","자작나무 선반","자작나무 압력판","자작나무 울타리","자작나무 울타리 문","자작나무 원목","자작나무 잎","자작나무 판자","자작나무 표지판","자홍색 염료","잔디 블록","장미 덤불","점적석 블록","점토","점토 덩이","정글나무","정글나무 계단","정글나무 다락문","정글나무 매다는 표지판","정글나무 묘목","정글나무 문","정글나무 반 블록","정글나무 버튼","정글나무 보트","정글나무 선반","정글나무 압력판","정글나무 울타리","정글나무 울타리 문","정글나무 원목","정글나무 잎","정글나무 판자","정글나무 표지판","제작대","조각된 석영 블록","조각된 심층암","조각된 윤나는 흑암","조각된 응회암","조각된 응회암 벽돌","조약돌","조약돌 계단","조약돌 담장","조약돌 반 블록","종이","주황색 염료","주황색 튤립","주황색 포플러나무 잎","진달래","진달래 잎","진홍빛 계단","진홍빛 균","진홍빛 균사","진홍빛 네사체","진홍빛 다락문","진홍빛 매다는 표지판","진홍빛 문","진홍빛 반 블록","진홍빛 버튼","진홍빛 뿌리","진홍빛 선반","진홍빛 압력판","진홍빛 울타리","진홍빛 울타리 문","진홍빛 자루","진홍빛 판자","진홍빛 표지판","진흙","진흙 벽돌","진흙 벽돌 계단","진흙 벽돌 담장","진흙 벽돌 반 블록","진흙에 묻힌 맹그로브나무 뿌리","짙은 참나무","짙은 참나무 계단","짙은 참나무 다락문","짙은 참나무 매다는 표지판","짙은 참나무 묘목","짙은 참나무 문","짙은 참나무 반 블록","짙은 참나무 버튼","짙은 참나무 보트","짙은 참나무 선반","짙은 참나무 압력판","짙은 참나무 울타리","짙은 참나무 울타리 문","짙은 참나무 원목","짙은 참나무 잎","짙은 참나무 판자","짙은 참나무 표지판","참나무","참나무 계단","참나무 다락문","참나무 매다는 표지판","참나무 묘목","참나무 문","참나무 반 블록","참나무 버튼","참나무 보트","참나무 선반","참나무 압력판","참나무 울타리","참나무 울타리 문","참나무 원목","참나무 잎","참나무 판자","참나무 표지판","창백한 매달린 이끼","창백한 이끼 바닥","창백한 이끼 블록","창백한 참나무","창백한 참나무 계단","창백한 참나무 다락문","창백한 참나무 매다는 표지판","창백한 참나무 묘목","창백한 참나무 문","창백한 참나무 반 블록","창백한 참나무 버튼","창백한 참나무 보트","창백한 참나무 선반","창백한 참나무 압력판","창백한 참나무 울타리","창백한 참나무 울타리 문","창백한 참나무 원목","창백한 참나무 잎","창백한 참나무 판자","창백한 참나무 표지판","책","철 원석","철 조각","철 주괴","철사 덫 갈고리","청금석","청금석 블록","청록색 염료","초록색 염료","켈프","코코아 콩","키 작은 마른 잔디","키 작은 잔디","키 큰 마른 잔디","통","퇴비통","파란색 난초","파란색 염료","퍼퍼 계단","퍼퍼 기둥","퍼퍼 반 블록","퍼퍼 블록","포플러나무","포플러나무 계단","포플러나무 다락문","포플러나무 매다는 표지판","포플러나무 묘목","포플러나무 문","포플러나무 반 블록","포플러나무 버튼","포플러나무 보트","포플러나무 선반","포플러나무 압력판","포플러나무 울타리","포플러나무 울타리 문","포플러나무 원목","포플러나무 판자","포플러나무 표지판","피뢰침","피스톤","하늘색 염료","하얀색 염료","하얀색 튤립","해바라기","해초","현무암","화강암","화강암 계단","화강암 담장","화강암 반 블록","화로","화살","화살 작업대","화약","횃불","회백색 염료","회색 염료","흑암","흑암 계단","흑암 담장","흑암 반 블록","흙"],"2":["가루눈 양동이","가마솥","가위","가죽","갈색 꾸러미","갈색 달걀","갈색 방석","갈색 버섯 블록","갈색 색유리","갈색 색유리 판","갈색 양탄자","갈색 양털","갈색 양털 계단","갈색 양털 반 블록","갈색 유광 테라코타","갈색 초","갈색 침대","갈색 콘크리트","갈색 콘크리트 가루","갈색 콘크리트 계단","갈색 콘크리트 반 블록","갈색 테라코타","갈치","갈치구이","감은 눈망울꽃","감자전","감자조림","감지 레일","거미줄","거품 산호","거품 산호 블록","검은색 꾸러미","검은색 방석","검은색 색유리","검은색 색유리 판","검은색 양탄자","검은색 양털","검은색 양털 계단","검은색 양털 반 블록","검은색 유광 테라코타","검은색 초","검은색 침대","검은색 콘크리트","검은색 콘크리트 가루","검은색 콘크리트 계단","검은색 콘크리트 반 블록","검은색 테라코타","경형 무게 압력판","계란말이","고대 잔해","고등어","고등어구이","고사리나물","곤드레밥","공급기","과녁","관 산호","관 산호 블록","관측기","구리 골렘 동상","구리 광석","구리 다락문","구리 문","구리 상자","구리 원석 블록","군고구마","군옥수수","균사체","그림","금 간 네더 벽돌","금 광석","금 블록","금 원석 블록","김말이튀김","깃털","깎인 붉은 사암","깎인 붉은 사암 반 블록","깎인 사암","깎인 사암 반 블록","꽁꽁 언 얼음","꽃게","꾸러미","꿀 블록","꿀이 든 병","끈","끈끈이 피스톤","나침반","낙지","낚싯대","네더 금 광석","네더 벽돌","네더 벽돌 계단","네더 벽돌 담장","네더 벽돌 반 블록","네더 벽돌 울타리","네더 사마귀 블록","네더 석영 광석","노란색 꾸러미","노란색 방석","노란색 색유리","노란색 색유리 판","노란색 양탄자","노란색 양털","노란색 양털 계단","노란색 양털 반 블록","노란색 유광 테라코타","노란색 초","노란색 침대","노란색 콘크리트","노란색 콘크리트 가루","노란색 콘크리트 계단","노란색 콘크리트 반 블록","노란색 테라코타","녹슨 구리 골렘 동상","녹슨 구리 다락문","녹슨 구리 문","녹슨 구리 사슬","녹슨 구리 상자","녹슨 구리 전구","녹슨 구리 창살","녹슨 깎인 구리","녹슨 깎인 구리 계단","녹슨 깎인 구리 반 블록","녹슨 조각된 구리","녹슨 피뢰침","뇌 산호","뇌 산호 블록","눈 블록","다이아몬드 블록","달걀","대장장이 작업대","대추차","덫 상자","독 화살","독서대","독한 유황","돌풍구","동력 레일","동치미","레드스톤 광석","레드스톤 비교기","레드스톤 조명","레드스톤 중계기","레일","마그마 블록","마그마 크림","망원경","매끄러운 붉은 사암","매끄러운 붉은 사암 계단","매끄러운 붉은 사암 반 블록","매끄러운 사암","매끄러운 사암 계단","매끄러운 사암 반 블록","매끄러운 석영 계단","매끄러운 석영 반 블록","매끄러운 석영 블록","매끄러운 현무암","메아리 조각","명태","물 양동이","물병","미역","밀랍칠한 구리 다락문","밀랍칠한 구리 랜턴","밀랍칠한 구리 문","밀랍칠한 구리 사슬","밀랍칠한 구리 전구","밀랍칠한 구리 창살","밀랍칠한 녹슨 구리","밀랍칠한 녹슨 구리 격자","밀랍칠한 녹슨 구리 다락문","밀랍칠한 녹슨 구리 문","밀랍칠한 녹슨 구리 사슬","밀랍칠한 녹슨 구리 전구","밀랍칠한 녹슨 구리 창살","밀랍칠한 녹슨 깎인 구리","밀랍칠한 녹슨 깎인 구리 계단","밀랍칠한 녹슨 깎인 구리 반 블록","밀랍칠한 녹슨 조각된 구리","밀랍칠한 녹슨 피뢰침","밀랍칠한 산화된 구리 골렘 동상","밀랍칠한 산화된 구리 문","밀랍칠한 산화된 구리 사슬","밀랍칠한 산화된 구리 상자","밀랍칠한 산화된 구리 전구","밀랍칠한 산화된 구리 창살","밀랍칠한 산화된 조각된 구리","밀랍칠한 산화된 피뢰침","밀랍칠한 약간 녹슨 구리","밀랍칠한 약간 녹슨 구리 격자","밀랍칠한 약간 녹슨 구리 다락문","밀랍칠한 약간 녹슨 구리 문","밀랍칠한 약간 녹슨 구리 사슬","밀랍칠한 약간 녹슨 구리 전구","밀랍칠한 약간 녹슨 구리 창살","밀랍칠한 약간 녹슨 깎인 구리","밀랍칠한 약간 녹슨 깎인 구리 계단","밀랍칠한 약간 녹슨 깎인 구리 반 블록","밀랍칠한 약간 녹슨 조각된 구리","밀랍칠한 약간 녹슨 피뢰침","밀랍칠한 피뢰침","발광 아이템 액자","발광 이끼","발광석","발사기","발효된 거미 눈","방패","배숙","백김치","버섯 자루","버섯불","벌집 조각","벌집 조각 블록","벌통","베틀","벽돌","벽돌 계단","벽돌 담장","벽돌 반 블록","보라색 꾸러미","보라색 방석","보라색 색유리","보라색 색유리 판","보라색 양탄자","보라색 양털","보라색 양털 계단","보라색 양털 반 블록","보라색 유광 테라코타","보라색 초","보라색 침대","보라색 콘크리트","보라색 콘크리트 가루","보라색 콘크리트 계단","보라색 콘크리트 반 블록","보라색 테라코타","보리밥","부채형 거품 산호","부채형 관 산호","부채형 뇌 산호","부채형 불 산호","부채형 사방산호","부추전","분광 화살","분홍색 꾸러미","분홍색 방석","분홍색 색유리","분홍색 색유리 판","분홍색 양탄자","분홍색 양털","분홍색 양털 계단","분홍색 양털 반 블록","분홍색 유광 테라코타","분홍색 초","분홍색 침대","분홍색 콘크리트","분홍색 콘크리트 가루","분홍색 콘크리트 계단","분홍색 콘크리트 반 블록","분홍색 테라코타","불 산호","불 산호 블록","붕어빵","브리즈 막대기","블레이즈 가루","비트 수프","빨간색 꾸러미","빨간색 방석","빨간색 버섯","빨간색 버섯 블록","빨간색 색유리","빨간색 색유리 판","빨간색 양탄자","빨간색 양털","빨간색 양털 계단","빨간색 양털 반 블록","빨간색 유광 테라코타","빨간색 초","빨간색 침대","빨간색 콘크리트","빨간색 콘크리트 가루","빨간색 콘크리트 계단","빨간색 콘크리트 반 블록","빨간색 테라코타","사방산호","사방산호 블록","산화된 구리 골렘 동상","산화된 구리 다락문","산화된 구리 문","산화된 구리 사슬","산화된 구리 상자","산화된 구리 전구","산화된 구리 창살","산화된 조각된 구리","산화된 피뢰침","삼치","삼치구이","새우","새우튀김","생김","석재 절단기","석탄 광석","소고기뭇국","소리 블록","송편","쇠뇌","수정과","수지 벽돌","수지 벽돌 계단","수지 벽돌 담장","수지 벽돌 반 블록","수지 블록","스컬크","스컬크 정맥","슬라임볼","시계","시금치나물","식혜","심층암 구리 광석","심층암 금 광석","심층암 다이아몬드 광석","심층암 레드스톤 광석","심층암 철 광석","심층암 청금석 광석","쌀밥","아이템 액자","야채볶음밥","야채튀김","약간 녹슨 구리 골렘 동상","약간 녹슨 구리 다락문","약간 녹슨 구리 문","약간 녹슨 구리 사슬","약간 녹슨 구리 상자","약간 녹슨 구리 전구","약간 녹슨 구리 창살","약간 녹슨 조각된 구리","약간 녹슨 피뢰침","약과","양동이","어색한 물약","에메랄드 광석","엔더 진주","엔더의 눈","엔드 돌","엔드 석재 벽돌","엔드 석재 벽돌 계단","엔드 석재 벽돌 담장","엔드 석재 벽돌 반 블록","연근조림","연두색 꾸러미","연두색 방석","연두색 색유리","연두색 색유리 판","연두색 양탄자","연두색 양털","연두색 양털 계단","연두색 양털 반 블록","연두색 유광 테라코타","연두색 초","연두색 침대","연두색 콘크리트","연두색 콘크리트 가루","연두색 콘크리트 계단","연두색 콘크리트 반 블록","연두색 테라코타","영혼 랜턴","오미자차","오징어","오징어튀김","용광로","용암 양동이","우는 흑요석","우엉조림","우유 양동이","유자차","유황","유황 계단","유황 담장","유황 반 블록","유황 벽돌","유황 벽돌 계단","유황 벽돌 담장","유황 벽돌 반 블록","윤나는 유황","윤나는 유황 계단","윤나는 유황 담장","윤나는 유황 반 블록","윤나는 진사","윤나는 진사 계단","윤나는 진사 담장","윤나는 진사 반 블록","이끼 낀 석재 벽돌","이끼 낀 석재 벽돌 계단","이끼 낀 석재 벽돌 담장","이끼 낀 석재 벽돌 반 블록","이끼 낀 조약돌","이끼 낀 조약돌 계단","이끼 낀 조약돌 담장","이끼 낀 조약돌 반 블록","자수정 군집","자수정 조각","자홍색 꾸러미","자홍색 방석","자홍색 색유리","자홍색 색유리 판","자홍색 양탄자","자홍색 양털","자홍색 양털 계단","자홍색 양털 반 블록","자홍색 유광 테라코타","자홍색 초","자홍색 침대","자홍색 콘크리트","자홍색 콘크리트 가루","자홍색 콘크리트 계단","자홍색 콘크리트 반 블록","자홍색 테라코타","작은 자수정 봉오리","작은 흘림잎","잔딧빛 개구리불","장식된 도자기","장조림","제작기","조각된 구리","조각된 네더 벽돌","조각된 붉은 사암","조각된 사암","조각된 석재 벽돌","조각된 수지 벽돌","조각된 유황","조각된 진사","조각된 책장","조개","조개탕","조기","조기구이","주꾸미","주먹밥","주크박스","주황색 꾸러미","주황색 방석","주황색 색유리","주황색 색유리 판","주황색 양탄자","주황색 양털","주황색 양털 계단","주황색 양털 반 블록","주황색 유광 테라코타","주황색 초","주황색 침대","주황색 콘크리트","주황색 콘크리트 가루","주황색 콘크리트 계단","주황색 콘크리트 반 블록","주황색 테라코타","죽은 거품 산호","죽은 거품 산호 블록","죽은 관 산호","죽은 관 산호 블록","죽은 뇌 산호","죽은 뇌 산호 블록","죽은 부채형 거품 산호","죽은 부채형 관 산호","죽은 부채형 뇌 산호","죽은 부채형 불 산호","죽은 부채형 사방산호","죽은 불 산호","죽은 불 산호 블록","죽은 사방산호","죽은 사방산호 블록","중간 자수정 봉오리","중형 무게 압력판","지도 제작대","진사","진사 계단","진사 담장","진사 반 블록","진사 벽돌","진사 벽돌 계단","진사 벽돌 담장","진사 벽돌 반 블록","진줏빛 개구리불","짙은 프리즈머린","짙은 프리즈머린 계단","짙은 프리즈머린 반 블록","찐빵","차광 유리","책과 깃펜","책장","철 광석","철 다락문","철 문","철 블록","철 사슬","철 원석 블록","철 창살","청국장찌개","청금석 광석","청록색 꾸러미","청록색 방석","청록색 색유리","청록색 색유리 판","청록색 양탄자","청록색 양털","청록색 양털 계단","청록색 양털 반 블록","청록색 유광 테라코타","청록색 초","청록색 침대","청록색 콘크리트","청록색 콘크리트 가루","청록색 콘크리트 계단","청록색 콘크리트 반 블록","청록색 테라코타","초","초록색 꾸러미","초록색 방석","초록색 색유리","초록색 색유리 판","초록색 양탄자","초록색 양털","초록색 양털 계단","초록색 양털 반 블록","초록색 유광 테라코타","초록색 초","초록색 침대","초록색 콘크리트","초록색 콘크리트 가루","초록색 콘크리트 계단","초록색 콘크리트 반 블록","초록색 테라코타","콩나물국","콩나물무침","콩나물밥","큰 자수정 봉오리","테라코타","토끼 가죽","토끼발","튀긴 후렴과","파란색 꾸러미","파란색 달걀","파란색 방석","파란색 색유리","파란색 색유리 판","파란색 양탄자","파란색 양털","파란색 양털 계단","파란색 양털 반 블록","파란색 유광 테라코타","파란색 초","파란색 침대","파란색 콘크리트","파란색 콘크리트 가루","파란색 콘크리트 계단","파란색 콘크리트 반 블록","파란색 테라코타","평범한 물약","폭죽 로켓","푸른얼음","프리즈머린","프리즈머린 계단","프리즈머린 담장","프리즈머린 반 블록","프리즈머린 벽돌","프리즈머린 벽돌 계단","프리즈머린 벽돌 반 블록","프리즈머린 수정","프리즈머린 조각","하늘색 꾸러미","하늘색 방석","하늘색 색유리","하늘색 색유리 판","하늘색 양탄자","하늘색 양털","하늘색 양털 계단","하늘색 양털 반 블록","하늘색 유광 테라코타","하늘색 초","하늘색 침대","하늘색 콘크리트","하늘색 콘크리트 가루","하늘색 콘크리트 계단","하늘색 콘크리트 반 블록","하늘색 테라코타","하얀색 꾸러미","하얀색 방석","하얀색 색유리","하얀색 색유리 판","하얀색 양탄자","하얀색 양털","하얀색 양털 계단","하얀색 양털 반 블록","하얀색 유광 테라코타","하얀색 초","하얀색 침대","하얀색 콘크리트","하얀색 콘크리트 가루","하얀색 콘크리트 계단","하얀색 콘크리트 반 블록","하얀색 테라코타","햇빛 감지기","호떡","호퍼","홍합","홍합탕","화로가 실린 광산 수레","화분","화염구","활","활성화 레일","황금 민들레","황금이 박힌 흑암","황톳빛 개구리불","회백색 꾸러미","회백색 방석","회백색 색유리","회백색 색유리 판","회백색 양탄자","회백색 양털","회백색 양털 계단","회백색 양털 반 블록","회백색 유광 테라코타","회백색 초","회백색 침대","회백색 콘크리트","회백색 콘크리트 가루","회백색 콘크리트 계단","회백색 콘크리트 반 블록","회백색 테라코타","회백토","회색 꾸러미","회색 방석","회색 색유리","회색 색유리 판","회색 양탄자","회색 양털","회색 양털 계단","회색 양털 반 블록","회색 유광 테라코타","회색 초","회색 침대","회색 콘크리트","회색 콘크리트 가루","회색 콘크리트 계단","회색 콘크리트 반 블록","회색 테라코타","후렴과","후렴화","훈연기","휘어진 덩굴","흑요석","TNT","TNT가 실린 광산 수레"],"3":["가스트 눈물","가죽 말 갑옷","갈비탕","갈색 하네스","갈색 현수막","감속의 물약","검은색 하네스","검은색 현수막","경험치 병","고추장찌개","고통의 물약","광산 수레","궁중떡볶이","금 간 모루","김밥","깍두기","꽃 모양 현수막 무늬","나약함의 물약","네더 사마귀","네더라이트 파편","노란색 하네스","노란색 현수막","녹슨 구리 랜턴","느린 낙하의 물약","늑대 갑옷","다이아몬드 광석","다이아몬드 말 갑옷","도라지무침","도약의 물약","독 물약","돼지갈비찜","된장찌개","두부조림","뒤틀린 균 낚싯대","떡갈비","떡국","리스폰 정박기","마른 가스트","마법 부여대","모루","무생채","미역국","밀랍칠한 구리 골렘 동상","밀랍칠한 구리 상자","밀랍칠한 녹슨 구리 골렘 동상","밀랍칠한 녹슨 구리 랜턴","밀랍칠한 녹슨 구리 상자","밀랍칠한 약간 녹슨 구리 골렘 동상","밀랍칠한 약간 녹슨 구리 랜턴","밀랍칠한 약간 녹슨 구리 상자","바다 랜턴","배추김치","벽돌 현수막 무늬","보라색 하네스","보라색 현수막","북엇국","분홍색 하네스","분홍색 현수막","불고기","불길한 병 1","불길한 병 2","불길한 현수막","블레이즈 막대기","빨간색 하네스","빨간색 현수막","산화된 구리 랜턴","삼계탕","상자가 실린 광산 수레","셜커 껍데기","손상된 모루","순두부찌개","스컬크 감지체","스컬크 비명체","스컬크 촉매","스켈레톤 해골","스펀지","슬라임 블록","시련 열쇠","신속의 물약","안장","앵무조개 껍데기","약간 녹슨 구리 랜턴","양조기","어묵탕","에메랄드 블록","엔더 상자","엔드 막대기","엔드 수정","연두색 하네스","연두색 현수막","열무김치","염소 뿔(갈망)","염소 뿔(감각)","염소 뿔(고민)","염소 뿔(꿈결)","염소 뿔(노래)","염소 뿔(동경)","염소 뿔(소집)","염소 뿔(수색)","오므라이스","오이소박이","오징어순대","육개장","음반 (13)","음반 (cat)","음반 (otherside)","음반 파편","자홍색 하네스","자홍색 현수막","잡채","재생의 물약","젖은 스펀지","조율한 스컬크 감지체","종","주황색 하네스","주황색 현수막","찜닭","청록색 하네스","청록색 현수막","초록색 하네스","초록색 현수막","총각김치","크리킹 심장","톱니 테두리 현수막 무늬","투척용 감속의 물약","투척용 고통의 물약","투척용 나약함의 물약","투척용 느린 낙하의 물약","투척용 도약의 물약","투척용 독 물약","투척용 신속의 물약","투척용 재생의 물약","투척용 화염 저항의 물약","투척용 힘의 물약","파김치","파란색 하네스","파란색 현수막","팬텀 막","포자 꽃","하늘색 하네스","하늘색 현수막","하얀색 하네스","하얀색 현수막","해물파전","호퍼가 실린 광산 수레","화염 저항의 물약","회백색 하네스","회백색 현수막","회색 하네스","회색 현수막","힘의 물약"],"4":["간장게장","갈비뼈 갑옷 장식","감속의 화살","겉날개","광부 도자기 조각","구리 말 갑옷","구리 앵무조개 갑옷","궁수 도자기 조각","금 말 갑옷","김치전","김치찌개","나약함의 화살","낙지볶음","낚시꾼 도자기 조각","눈 갑옷 장식","닭갈비","닭볶음탕","돼지 코 갑옷 장식","드래곤 머리","드래곤의 숨결","떡꼬치","떡볶이","마법이 부여된 황금 사과","만세 도자기 조각","만회 나침반","무언가 현수막 무늬","바다의 심장","벡스 갑옷 장식","보라색 셜커 상자","보물 도자기 조각","보쌈","보초 갑옷 장식","부대찌개","불길한 병 3","불길한 병 4","불길한 병 5","불길한 시련 열쇠","불사의 토템","비빔밥","빈대떡","삼지창","새우장","스니퍼 알","신김치","심층암 석탄 광석","애도자 도자기 조각","양념게장","양조가 도자기 조각","연두색 셜커 상자","오징어볶음","위더 스켈레톤 해골","음반 (5)","음반 (mellohi)","음반 (tears)","음반 (wait)","잔류형 감속의 물약","잔류형 고통의 물약","잔류형 나약함의 물약","잔류형 느린 낙하의 물약","잔류형 도약의 물약","잔류형 독 물약","잔류형 신속의 물약","잔류형 재생의 물약","잔류형 화염 저항의 물약","잔류형 힘의 물약","전달체","제육볶음","주꾸미볶음","철 말 갑옷","철 앵무조개 갑옷","첨탑 갑옷 장식","청록색 셜커 상자","초록색 셜커 상자","칼날 도자기 조각","탐험가 도자기 조각","파수 갑옷 장식","풍부 도자기 조각","피신처 도자기 조각","하늘색 셜커 상자","해골 도자기 조각","해물찜","해안 갑옷 장식"],"5":["금 앵무조개 갑옷","길잡이 갑옷 장식","네더라이트 말 갑옷","네더라이트 블록","네더라이트 앵무조개 갑옷","네더의 별","다발 도자기 조각","다이아몬드 앵무조개 갑옷","돼지 코 현수막 무늬","드래곤 알","무거운 코어","불탐 도자기 조각","심장 도자기 조각","심층암 에메랄드 광석","위험 도자기 조각","짖음 도자기 조각","찢어진 심장 도자기 조각","철퇴","친구 도자기 조각"],"x":["가디언 생성 알","가루눈","가루눈 가마솥","가스트 생성 알","가죽 모자","가죽 바지","가죽 장화","가죽 조끼","갈색 셜커 상자","감자","개구리 생성 알","개구리알","거미 생성 알","거북 도사의 물약","거북 도사의 화살","거북 등딱지","거북 생성 알","거북 인갑","거북알","거품 기둥","건초 더미","검은색 셜커 상자","경작지","고사리","고양이 생성 알","고요 갑옷 장식","고통의 화살","공허 공기","구리 검","구리 곡괭이","구리 골렘 생성 알","구리 괭이","구리 도끼","구리 레깅스","구리 부츠","구리 삽","구리 창","구리 투구","구리 흉갑","구운 감자","구조물 공허 공간","구조물 블록","궁수 도자기 조각","규화한 참나무 반 블록","글이 쓰인 책","긁개 도자기 조각","금 검","금 곡괭이","금 괭이","금 도끼","금 레깅스","금 부츠","금 삽","금 창","금 투구","금 흉갑","금고","기반암","꿀벌 생성 알","나무 검","나무 곡괭이","나무 괭이","나무 도끼","나무 삽","나무 창","나사 갑옷 장식","낙타 생성 알","낙타 허스크 생성 알","난폭한 피글린 생성 알","네더 벽돌","네더 싹","네더 차원문","네더라이트 강화","네더라이트 검","네더라이트 곡괭이","네더라이트 괭이","네더라이트 도끼","네더라이트 레깅스","네더라이트 부츠","네더라이트 삽","네더라이트 주괴","네더라이트 창","네더라이트 투구","네더라이트 흉갑","노란색 셜커 상자","노새 생성 알","눈","눈 골렘 생성 알","눈 덮인 마을 지도","느린 낙하의 화살","늑대 생성 알","늘어진 덩굴","늘어진 덩굴 식물","늪 오두막 지도","다이아몬드 검","다이아몬드 곡괭이","다이아몬드 괭이","다이아몬드 도끼","다이아몬드 레깅스","다이아몬드 부츠","다이아몬드 삽","다이아몬드 창","다이아몬드 투구","다이아몬드 흉갑","달콤한 열매","달콤한 열매 덤불","닭 생성 알","당근","당근 낚싯대","당나귀 생성 알","대구 생성 알","대구가 담긴 양동이","대장장이 형판","도약의 화살","독이 있는 감자","돌 검","돌 곡괭이","돌 괭이","돌 도끼","돌 삽","돌 창","돌고래 생성 알","돌풍의 물약","돌풍의 화살","동굴 거미 생성 알","동굴 공기","동굴 덩굴","동굴 덩굴 식물","돼지 생성 알","드라운드 생성 알","디버그 막대기","따뜻한 바다 폐허 지도","땅에 묻힌 고대 도시 지도","땅에 묻힌 보물 지도","땅에 묻힌 시련의 회당 지도","땅에 묻힌 폐광 지도","떠돌이 상인 생성 알","라마 생성 알","레드스톤 선","마그마 큐브 생성 알","마녀 생성 알","마법이 부여된 책","만세 도자기 조각","말 생성 알","명령 블록","명령 블록이 실린 광산 수레","몬스터 생성기","무시룸 생성 알","물","물 가마솥","물결 갑옷 장식","물약","물약이 묻은 제작 불가능 화살","물약이 묻은 화살","밀","밀 씨앗","밀짚 침대","바다 유적 지도","박쥐 생성 알","반복형 명령 블록","반짝이는 수박 조각","발광 오징어 생성 알","방벽","방적의 물약","방적의 화살","버려진 야영지 지도","버섯 스튜","벌레 먹은 금 간 석재 벽돌","벌레 먹은 돌","벌레 먹은 석재 벽돌","벌레 먹은 심층암","벌레 먹은 이끼 낀 석재 벽돌","벌레 먹은 조각된 석재 벽돌","벌레 먹은 조약돌","벌레 먹음의 물약","벌레 먹음의 화살","벌레잡이풀","벌레잡이풀 꼬투리","벌레잡이풀 작물","벌집","벡스 생성 알","벽돌","변명자 생성 알","보강된 심층암","보그드 생성 알","보물 도자기 조각","복어 생성 알","복어가 담긴 양동이","북극곰 생성 알","분무 화살","분홍색 셜커 상자","불","브리즈 생성 알","블레이즈 생성 알","비트","빈 지도","빛","빨간색 셜커 상자","빵","사과","사구 대장장이 형판","사막 마을 지도","사막 피라미드 지도","사바나 마을 지도","사슬","사슬 레깅스","사슬 부츠","사슬 투구","사슬 흉갑","사육사 갑옷 장식","살얼음","삼림 대저택 지도","상인 라마 생성 알","셜커 상자","셜커 생성 알","소 생성 알","소용돌이 현수막 무늬","소환사 생성 알","수박","수박 조각","수박 줄기","수박씨","수박이 달린 줄기","수상한 모래","수상한 스튜","수상한 자갈","수중 호흡의 물약","수중 호흡의 화살","수지 벽돌","스니퍼 생성 알","스켈레톤 말 생성 알","스켈레톤 생성 알","스테이크","스트라이더 생성 알","스트레이 생성 알","슬라임 생성 알","시련 생성기","신속의 화살","신호기","싹 틔우는 자수정","아르마딜로 생성 알","아홀로틀 생성 알","아홀로틀이 담긴 양동이","알레이 생성 알","앵무새 생성 알","앵무조개 생성 알","야간 투시의 물약","야간 투시의 화살","야생 갑옷 장식","약탈자 생성 알","양 생성 알","엔더 드래곤 생성 알","엔더마이트 생성 알","엔더맨 생성 알","엔드 관문","엔드 차원문","엔드 차원문 틀","엘더 가디언 생성 알","여우 생성 알","연쇄형 명령 블록","연어 생성 알","연어가 담긴 양동이","열대어","열대어 생성 알","열대어가 담긴 양동이","염소 생성 알","영혼 불","오실롯 생성 알","오징어 생성 알","올챙이 생성 알","올챙이가 담긴 양동이","용암","용암 가마솥","움직이는 피스톤","워든 생성 알","위더 생성 알","위더 스켈레톤 생성 알","위더 장미","유황 큐브 생성 알","유황 큐브가 담긴 양동이","음반 (creator)","음반 (pigstep)","음반 (precipice)","음반 (relic)","음반 (11)","음반 (blocks)","음반 (bounce)","음반 (chirp)","음반 (creator music box)","음반 (far)","음반 (lava chicken)","음반 (mall)","음반 (stal)","음반 (strad)","음반 (ward)","음반","익히지 않은 닭고기","익히지 않은 대구","익히지 않은 돼지고기","익히지 않은 소고기","익히지 않은 양고기","익히지 않은 연어","익히지 않은 토끼고기","익힌 닭고기","익힌 대구","익힌 돼지고기","익힌 양고기","익힌 연어","익힌 토끼고기","자석석 나침반","자홍색 셜커 상자","잔류형 거북 도사의 물약","잔류형 돌풍의 물약","잔류형 물병","잔류형 방적의 물약","잔류형 벌레 먹음의 물약","잔류형 수중 호흡의 물약","잔류형 야간 투시의 물약","잔류형 어색한 물약","잔류형 점액화 물약","잔류형 제작 불가능 물약","잔류형 진한 물약","잔류형 치유의 물약","잔류형 투명화 물약","잔류형 평범한 물약","잔류형 행운의 물약","재생의 화살","잭오랜턴","점액화 물약","점액화 화살","정글 피라미드 지도","제작 불가능 물약","조각된 호박","조글린 생성 알","조형가 갑옷 장식","좀벌레 생성 알","좀비 말 생성 알","좀비 머리","좀비 생성 알","좀비 앵무조개 생성 알","좀비 주민 생성 알","좀비화 피글린 생성 알","주민 생성 알","주인 갑옷 장식","주황색 셜커 상자","죽순","지구 현수막 무늬","지도","지식의 책","직소 블록","진한 물약","철 검","철 곡괭이","철 골렘 생성 알","철 괭이","철 도끼","철 레깅스","철 부츠","철 삽","철 창","철 투구","철 흉갑","철사 덫","초를 꽂은 케이크","치유의 물약","치유의 화살","케이크","켈프 식물","코코아","콧바람 도자기 조각","쿠키","크리킹 생성 알","크리퍼 머리","크리퍼 모양 현수막 무늬","크리퍼 생성 알","큰 고사리","큰 흘림잎","큰 흘림잎 줄기","키 큰 잔디","키 큰 해초","타이가 마을 지도","테스트 블록","테스트 인스턴스 블록","토끼 생성 알","토끼 스튜","투명화 물약","투명화 화살","투척용 거북 도사의 물약","투척용 돌풍의 물약","투척용 물병","투척용 물약","투척용 방적의 물약","투척용 벌레 먹음의 물약","투척용 수중 호흡의 물약","투척용 야간 투시의 물약","투척용 어색한 물약","투척용 점액화 물약","투척용 제작 불가능 물약","투척용 진한 물약","투척용 치유의 물약","투척용 투명화 물약","투척용 평범한 물약","투척용 행운의 물약","파괴수 생성 알","파란색 셜커 상자","파치트 생성 알","판다 생성 알","팬텀 생성 알","평원 마을 지도","폭죽 탄약","표지판","플레이어 머리","피글린 머리","피글린 생성 알","피스톤 헤드","하네스","하얀색 셜커 상자","해골 도자기 조각","해골 모양 현수막 무늬","행복한 가스트 생성 알","행운의 물약","행운의 화살","허스크 생성 알","호글린 생성 알","호박","호박 줄기","호박 파이","호박씨","호박이 달린 줄기","화염 저항의 화살","황금 당근","황금 사과","횃불꽃","횃불꽃 씨앗","횃불꽃 작물","회백색 셜커 상자","회색 셜커 상자","후렴초","휘어진 덩굴 식물","흐름 갑옷 장식","흐름 현수막 무늬","흙 길","힘의 화살"]};
+  var G=[
+    {k:'1',cls:'g1',stars:'★',name:'1성',desc:'구하기 쉬운 나무 · 돌 + 쉬운 제작',goal:'16~24개'},
+    {k:'2',cls:'g2',stars:'★★',name:'2성',desc:'조금 더 탐험이 필요해요',goal:'8~14개'},
+    {k:'3',cls:'g3',stars:'★★★',name:'3성',desc:'탐험해도 나오는 개수가 적어요',goal:'3~6개'},
+    {k:'4',cls:'g4',stars:'★★★★',name:'4성',desc:'',goal:'2개'},
+    {k:'5',cls:'g5',stars:'★★★★★',name:'5성',desc:'',goal:'1개'},
+    {k:'x',cls:'gx',stars:'—',name:'도감 제외',desc:'도감에 나오지 않는 아이템',goal:''}
+  ];
+  var box=document.getElementById('dexLadder'); if(!box) return;
+  var total=0, blocks=[];
+  G.forEach(function(g){
+    var list=DEX[g.k]||[]; if(g.k!=='x') total+=list.length;
+    var d=document.createElement('details'); d.className='grade '+g.cls; d.dataset.grade=g.k;
+    d.innerHTML='<summary><span class="stars">'+g.stars+'</span><span class="gn">'+g.name+' <small>'+list.length+'종'+(g.desc?' · '+g.desc:'')+'</small></span>'
+      +(g.goal?'<em>목표 '+g.goal+'</em>':'<span></span>')+'<span class="ar" aria-hidden="true">▾</span></summary><div class="gitems"></div>';
+    var wrap=d.querySelector('.gitems'), filled=false;
+    function fill(){ if(filled) return; filled=true; wrap.innerHTML=list.map(function(n){ return '<span class="chip">'+n+'</span>'; }).join(''); }
+    d.addEventListener('toggle', function(){ if(d.open) fill(); });
+    box.appendChild(d); blocks.push({d:d,fill:fill,wrap:wrap,list:list,g:g});
+  });
+  var tot=document.getElementById('dexTotal'); if(tot) tot.textContent='도감 '+total+'종';
+  var q=document.getElementById('dexQ'), n=document.getElementById('dexN');
+  function norm(s){ return s.toLowerCase().replace(/\s+/g,''); }
+  function run(){
+    var t=norm(q.value), hits=0;
+    blocks.forEach(function(b){
+      b.fill();
+      var c=0;
+      [].forEach.call(b.wrap.children, function(ch){
+        var m=!t || norm(ch.textContent).indexOf(t)>=0;
+        ch.hidden=!m; ch.classList.toggle('hit', !!t && m); if(m) c++;
+      });
+      if(t){ b.d.open=c>0; hits+=c; }
+    });
+    n.textContent=t? (hits? hits+'개 찾음':'없어요') : '';
+  }
+  q.addEventListener('input', run);
+  window.dexFind=function(name){ q.value=name; run(); };
+  window.DEX_ALL=blocks.map(function(b){ return {g:b.g, list:b.list}; });
+})();
+
+/* ═══ 찾아보기: 위키 지도 + 전체 검색 ═══ */
+(function(){
+  var sections=[].slice.call(document.querySelectorAll('main > section.tab'));
+  function tabName(sec){ var b=document.querySelector('.nav-tab[data-tab="'+sec.id.slice(4)+'"]'); return b? clean(b.textContent) : sec.id; }
+  function clean(s){ return (s||'').replace(/\s+/g,' ').trim(); }
+  var BLK='li,dt,dd,td,th,p,div,h3,h4,summary,small,span.chip,span.no,span.sub,span.amt,span.k,span.rt,br,figcaption';
+  function textOf(el){ [].forEach.call(el.querySelectorAll(BLK), function(x){ x.insertAdjacentText('beforebegin',' '); x.insertAdjacentText('afterend',' '); }); return clean(el.textContent); }
+  function go(sec, el, after){
+    var b=document.querySelector('.nav-tab[data-tab="'+sec.id.slice(4)+'"]'); if(b) b.click();
+    for(var p=el; p; p=p.parentElement){ if(p.tagName==='DETAILS') p.open=true; }
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      el.scrollIntoView({block:'start'});
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+      if(after) after();
+    }); });
+  }
+  /* 위키 지도 */
+  var map=document.getElementById('wmap');
+  if(map){
+    sections.forEach(function(sec){
+      if(sec.id==='tab-home' || sec.id==='tab-patch') return;
+      var card=document.createElement('div'); card.className='wcard';
+      var h=document.createElement('h4'); var hb=document.createElement('button'); hb.type='button'; hb.textContent=tabName(sec);
+      hb.addEventListener('click', function(){ go(sec, sec.querySelector('.win')||sec); }); h.appendChild(hb); card.appendChild(h);
+      var dl=document.createElement('dl');
+      [].forEach.call(sec.querySelectorAll('.win'), function(win){
+        var t=win.querySelector('.plaque h2'); if(!t) return;
+        var dt=document.createElement('dt'); var b=document.createElement('button'); b.type='button'; b.textContent=clean(t.textContent);
+        b.addEventListener('click', function(){ go(sec, win); }); dt.appendChild(b); dl.appendChild(dt);
+        var rows=[].slice.call(win.querySelectorAll('.win-body .row')).filter(function(r){ return r.querySelector('.lab h3'); });
+        if(rows.length){
+          var dd=document.createElement('dd');
+          rows.forEach(function(r,i){
+            if(i) dd.appendChild(document.createTextNode(' · '));
+            var rb=document.createElement('button'); rb.type='button'; rb.textContent=clean(r.querySelector('.lab h3').textContent);
+            rb.addEventListener('click', function(){ go(sec, r); }); dd.appendChild(rb);
+          });
+          dl.appendChild(dd);
+        }
+      });
+      card.appendChild(dl); map.appendChild(card);
+    });
+  }
+  /* 검색 색인 (처음 검색할 때 한 번 만듦) */
+  var IDX=null;
+  function build(){
+    IDX=[];
+    sections.forEach(function(sec){
+      if(sec.id==='tab-home') return;
+      var tn=tabName(sec);
+      [].forEach.call(sec.querySelectorAll('.win'), function(win){
+        var wt=clean((win.querySelector('.plaque h2')||{}).textContent);
+        var body=win.querySelector('.win-body'); if(!body) return;
+        var rows=[].slice.call(body.querySelectorAll('.row'));
+        rows.forEach(function(r){
+          var h=r.querySelector('.lab h3'); var rt=clean(h? h.textContent : '');
+          var tx=r.cloneNode(true); [].forEach.call(tx.querySelectorAll('script,.ladder,details.rcp,.lab'), function(x){ x.remove(); });
+          IDX.push({sec:sec, el:r, path:tn+' › '+wt, title:rt||wt, text:textOf(tx)});
+        });
+        var rest=body.cloneNode(true); [].forEach.call(rest.querySelectorAll('.row'), function(x){ x.remove(); });
+        var rt2=textOf(rest);
+        if(rt2.length>8) IDX.push({sec:sec, el:win, path:tn, title:wt, text:rt2});
+      });
+      /* 레시피 한 줄씩 */
+      [].forEach.call(sec.querySelectorAll('details.rcp'), function(d){
+        var tool=clean((d.querySelector('summary b')||{}).textContent);
+        [].forEach.call(d.querySelectorAll('tr'), function(tr){
+          var c=tr.cells; if(!c.length || tr.querySelector('th')) return;
+          var name=clean(c[0].textContent).replace(/\s*(도감|재료)$/,'');
+          var tc=tr.cloneNode(true); [].forEach.call(tc.querySelectorAll('.rk'), function(x){ x.remove(); });
+          IDX.push({sec:sec, el:tr, path:tn+' › 레시피 · '+tool, title:name, text:textOf(tc)});
+        });
+      });
+    });
+    /* 도감 아이템 */
+    var dexSec=document.getElementById('tab-dex'), dexWin=document.getElementById('dexwin');
+    (window.DEX_ALL||[]).forEach(function(b){
+      b.list.forEach(function(name){
+        IDX.push({sec:dexSec, el:dexWin, path:'도감·영지 › 도감 등급표', title:name, text:(b.g.k==='x'? '도감 제외' : b.g.name+' · 목표 '+b.g.goal), dex:name});
+      });
+    });
+  }
+  function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function rx(t){ return new RegExp(t.split('').map(function(c){ return c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }).join('\\s*'), 'gi'); }
+  function mark(s, res){ var out=esc(s); res.forEach(function(r){ out=out.replace(new RegExp(r.source,'gi'), function(m){ return '<mark>'+m+'</mark>'; }); }); return out; }
+  var q=document.getElementById('siteQ'), list=document.getElementById('siteRes'), cnt=document.getElementById('siteN'), hint=document.getElementById('siteHint'), mapEl=map;
+  if(!q) return;
+  var timer=0;
+  function search(){
+    var v=q.value.trim();
+    if(!v){ list.hidden=true; list.innerHTML=''; cnt.textContent=''; if(mapEl) mapEl.hidden=false; if(hint) hint.hidden=false; return; }
+    if(!IDX) build();
+    var res=v.split(/\s+/).filter(Boolean).map(rx);
+    var found=[];
+    IDX.forEach(function(it){
+      var all=it.title+' '+it.text, ok=true, score=0;
+      res.forEach(function(r){ r.lastIndex=0; var tm=(it.title.match(new RegExp(r.source,'gi'))||[]).length; var am=(all.match(new RegExp(r.source,'gi'))||[]).length; if(!am) ok=false; score+=tm*20+am; });
+      if(ok){ if(it.dex) score+=(it.title.replace(/\s+/g,'')===v.replace(/\s+/g,'')? 40:0); found.push({it:it,score:score}); }
+    });
+    found.sort(function(a,b){ return b.score-a.score; });
+    cnt.textContent=found.length? found.length+'곳' : '';
+    if(mapEl) mapEl.hidden=true; if(hint) hint.hidden=true;
+    list.hidden=false;
+    if(!found.length){ list.innerHTML='<li class="none">찾는 내용이 없어요. 다른 단어로 찾아보거나 아래 지도를 이용하세요.</li>'; if(mapEl) mapEl.hidden=false; return; }
+    list.innerHTML='';
+    found.slice(0,40).forEach(function(f){
+      var it=f.it, li=document.createElement('li'), b=document.createElement('button'); b.type='button';
+      var txt=it.text, first=-1;
+      res.forEach(function(r){ var m=new RegExp(r.source,'i').exec(txt); if(m && (first<0||m.index<first)) first=m.index; });
+      var snip= first<0? txt.slice(0,90) : (first>30? '… ':'')+txt.slice(Math.max(0,first-30), first+70);
+      if(snip.length<txt.length && first+70<txt.length) snip+=' …';
+      b.innerHTML='<span class="sp">'+esc(it.path)+'</span><span class="st">'+mark(it.title,res)+'</span><span class="ss">'+mark(snip,res)+'</span>';
+      b.addEventListener('click', function(){
+        if(it.dex){ go(it.sec, it.el, function(){ if(window.dexFind) window.dexFind(it.dex); }); }
+        else go(it.sec, it.el);
+      });
+      li.appendChild(b); list.appendChild(li);
+    });
+    if(found.length>40){ var more=document.createElement('li'); more.className='none'; more.textContent='결과가 많아요 — 단어를 더 붙여 좁혀 보세요. (40곳까지만 보여요)'; list.appendChild(more); }
+  }
+  q.addEventListener('input', function(){ clearTimeout(timer); timer=setTimeout(search, 120); });
+  var fab=document.getElementById('fabSearch');
+  if(fab) fab.addEventListener('click', function(e){
+    e.preventDefault();
+    var b=document.querySelector('.nav-tab[data-tab="home"]'); if(b) b.click();
+    requestAnimationFrame(function(){ var f=document.getElementById('finder'); if(f) f.scrollIntoView({block:'start'}); q.focus({preventScroll:true}); });
+  });
+})();
 </script>
 </body>
 </html>
