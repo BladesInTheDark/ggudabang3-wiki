@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ⚠ 빌드 결과물입니다 — 이 파일을 직접 고치지 마세요.
-  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-06 18:03 KST)
+  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-06 18:09 KST)
 -->
 <html lang="ko">
 <head>
@@ -1119,9 +1119,20 @@ body:not(.is-home) .mini { min-width: 0; }
 }
 
 
-/* ═══ 찾아보기 (홈 검색 · 위키 지도) ═══ */
-.fsearch input{font-size:16px;padding:11px 14px;border-width:2.5px}
-.fhint{font-size:13.5px;color:var(--ink2);margin:2px 0 14px}
+
+/* ═══ 위키 검색 띠 (배너와 메뉴 사이) ═══ */
+.gsearch{position:relative;z-index:30;background:#2a1d17;border-top:1px solid #4e3122;padding:10px 16px}
+.gs-in{position:relative;max-width:760px;margin:0 auto}
+.gs-box{display:flex;align-items:center;gap:8px;background:#fffaf1;border:2.5px solid #d9a35a;border-radius:999px;padding:0 14px;cursor:text}
+.gs-box:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,180,60,.35)}
+.gs-ic{font-size:20px;color:var(--wood);line-height:1}
+.gs-box input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:10px 0;outline:none}
+.gs-n{font-size:13px;color:var(--ink2);white-space:nowrap}
+.gs-panel{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 8px);width:min(980px,calc(100vw - 20px));max-height:min(72vh,760px);overflow:auto;
+  background:var(--paper);border:3px solid var(--wood);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.45);padding:14px 16px}
+.gs-panel .sres{margin-top:0}
+/* ═══ 찾아보기 (검색 결과 · 위키 지도) ═══ */
+.fhint{font-size:13.5px;color:var(--ink2);margin:0 0 10px}
 .sres{list-style:none;margin:4px 0 16px;display:grid;gap:8px}
 .sres li button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;background:#fff;border:1.5px solid #e2c08e;border-radius:10px;padding:9px 13px}
 .sres li button:hover,.sres li button:focus-visible{border-color:var(--red);background:#fffaf1}
@@ -1147,7 +1158,8 @@ body:not(.is-home) .mini { min-width: 0; }
 .fab-search{position:fixed;right:16px;bottom:16px;z-index:50;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;
   background:var(--red);color:#fff;font-family:var(--jua);font-size:16px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.35);border:2px solid #fff}
 .fab-search span{font-size:20px;line-height:1}
-body.is-home .fab-search{display:none}
+.fab-search{opacity:0;pointer-events:none;transition:opacity .2s}
+.fab-search.show{opacity:1;pointer-events:auto}
 /* ═══ 도감 등급표 ═══ */
 .ladder{display:grid;gap:8px}
 details.grade{border:2px solid var(--gc,#e2c08e);border-radius:12px;background:#fffaf1}
@@ -1193,6 +1205,18 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
     </div>
   </div>
 </header>
+
+<!-- ═══ 위키 검색 (모든 탭 맨 위) ═══ -->
+<div class="gsearch" id="gsearch">
+  <div class="gs-in">
+    <label class="gs-box"><span class="gs-ic" aria-hidden="true">⌕</span><input type="search" id="siteQ" placeholder="위키 검색 — 단어를 넣거나, 눌러서 바로 가기" aria-label="위키 전체 검색" aria-controls="gsPanel" aria-expanded="false" autocomplete="off"><span class="gs-n" id="siteN"></span></label>
+    <div class="gs-panel" id="gsPanel" hidden>
+      <ol class="sres" id="siteRes" hidden></ol>
+      <p class="fhint" id="siteHint">어디에 뭐가 있나 — 누르면 바로 가요. 단어를 넣으면 본문 · 레시피 · 도감 아이템까지 찾아요.</p>
+      <div class="wmap" id="wmap"></div>
+    </div>
+  </div>
+</div>
 
 <!-- ═══ 메뉴 ═══ -->
 <nav class="topbar" aria-label="위키 메뉴">
@@ -1245,16 +1269,6 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
           </dl>
         </div>
       </div>
-    </div>
-  </div>
-
-  <div class="win" id="finder">
-    <div class="win-head"><i class="lamp"></i><div class="plaque"><h2>찾아보기</h2><span class="rib">어디에 뭐가 있나</span></div><i class="lamp"></i></div>
-    <div class="win-body">
-      <div class="rsearch fsearch"><input type="search" id="siteQ" placeholder="궁금한 단어를 넣어 보세요 (예: 배달부, 장독대, 핫팩, 겉날개)" aria-label="위키 전체 검색" autocomplete="off"><span id="siteN"></span></div>
-      <ol class="sres" id="siteRes" hidden></ol>
-      <p class="fhint" id="siteHint">레시피 · 도감 아이템 이름도 찾을 수 있어요. 아래 지도에서 바로 가도 돼요.</p>
-      <div class="wmap" id="wmap"></div>
     </div>
   </div>
 
@@ -2326,7 +2340,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
 </section>
 </main>
 
-<a class="fab-search" href="#home" id="fabSearch" aria-label="위키 검색으로 가기"><span aria-hidden="true">⌕</span> 검색</a>
+<a class="fab-search" href="#home" id="fabSearch" aria-label="위키 검색 열기"><span aria-hidden="true">⌕</span> 검색</a>
 
 <footer>
   <b>꾸다방 3 위키</b><br>
@@ -2719,6 +2733,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   var BLK='li,dt,dd,td,th,p,div,h3,h4,summary,small,span.chip,span.no,span.sub,span.amt,span.k,span.rt,br,figcaption';
   function textOf(el){ [].forEach.call(el.querySelectorAll(BLK), function(x){ x.insertAdjacentText('beforebegin',' '); x.insertAdjacentText('afterend',' '); }); return clean(el.textContent); }
   function go(sec, el, after){
+    closeP();
     var b=document.querySelector('.nav-tab[data-tab="'+sec.id.slice(4)+'"]'); if(b) b.click();
     for(var p=el; p; p=p.parentElement){ if(p.tagName==='DETAILS') p.open=true; }
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
@@ -2727,11 +2742,22 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
       if(after) after();
     }); });
   }
+  /* 검색 패널 열고 닫기 */
+  var panel=document.getElementById('gsPanel'), gwrap=document.getElementById('gsearch');
+  function openP(){ if(panel.hidden){ panel.hidden=false; document.getElementById('siteQ').setAttribute('aria-expanded','true'); } }
+  function closeP(){ if(!panel.hidden){ panel.hidden=true; document.getElementById('siteQ').setAttribute('aria-expanded','false'); } }
+  document.getElementById('siteQ').addEventListener('focus', openP);
+  document.getElementById('siteQ').addEventListener('click', openP);
+  document.addEventListener('mousedown', function(e){ if(!gwrap.contains(e.target) && !e.target.closest('#fabSearch')) closeP(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && !panel.hidden){ closeP(); document.getElementById('siteQ').blur(); }
+    if(e.key==='/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){ e.preventDefault(); window.scrollTo(0,0); document.getElementById('siteQ').focus(); }
+  });
   /* 위키 지도 */
   var map=document.getElementById('wmap');
   if(map){
     sections.forEach(function(sec){
-      if(sec.id==='tab-home' || sec.id==='tab-patch') return;
+      if(sec.id==='tab-patch') return;
       var card=document.createElement('div'); card.className='wcard';
       var h=document.createElement('h4'); var hb=document.createElement('button'); hb.type='button'; hb.textContent=tabName(sec);
       hb.addEventListener('click', function(){ go(sec, sec.querySelector('.win')||sec); }); h.appendChild(hb); card.appendChild(h);
@@ -2759,7 +2785,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   function build(){
     IDX=[];
     sections.forEach(function(sec){
-      if(sec.id==='tab-home') return;
       var tn=tabName(sec);
       [].forEach.call(sec.querySelectorAll('.win'), function(win){
         var wt=clean((win.querySelector('.plaque h2')||{}).textContent);
@@ -2833,11 +2858,11 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   }
   q.addEventListener('input', function(){ clearTimeout(timer); timer=setTimeout(search, 120); });
   var fab=document.getElementById('fabSearch');
-  if(fab) fab.addEventListener('click', function(e){
-    e.preventDefault();
-    var b=document.querySelector('.nav-tab[data-tab="home"]'); if(b) b.click();
-    requestAnimationFrame(function(){ var f=document.getElementById('finder'); if(f) f.scrollIntoView({block:'start'}); q.focus({preventScroll:true}); });
-  });
+  if(fab){
+    fab.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo(0, Math.max(0, gwrap.getBoundingClientRect().top + scrollY - 8)); q.focus({preventScroll:true}); openP(); });
+    var fabT=0; function fabUpd(){ fab.classList.toggle('show', gwrap.getBoundingClientRect().bottom < 0); }
+    window.addEventListener('scroll', function(){ if(!fabT) fabT=requestAnimationFrame(function(){ fabT=0; fabUpd(); }); }, {passive:true}); fabUpd();
+  }
 })();
 </script>
 </body>
