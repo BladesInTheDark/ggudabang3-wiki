@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ⚠ 빌드 결과물입니다 — 이 파일을 직접 고치지 마세요.
-  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-06 00:47 KST)
+  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-06 17:56 KST)
 -->
 <html lang="ko">
 <head>
@@ -263,6 +263,8 @@
     background:var(--gold);color:var(--ink);font-size:10px;font-weight:800;line-height:1}
   /* 화면 보는 법 — 그림(img/hud.*.webp) + 번호 */
   .hudwrap.pic{grid-template-columns:minmax(0,1fr);gap:16px}
+  .apipic{margin:0 auto 18px;max-width:860px}
+  .apipic img{display:block;width:100%;height:auto}
   .hudimg{position:relative;margin:0;max-width:640px;width:100%}
   .hudimg img{display:block;width:100%;height:auto}
   .hudimg .nb{position:absolute;margin:0;width:30px;height:30px;font-size:16px;font-weight:900;transform:translate(-50%,-50%);z-index:1;
@@ -2025,6 +2027,7 @@ body:not(.is-home) .mini { min-width: 0; }
   <div class="win">
     <div class="win-head"><i class="lamp"></i><div class="plaque"><h2>유저 API</h2><span class="rib">시청자 후원 = 실시간 이벤트</span></div><i class="lamp"></i></div>
     <div class="win-body">
+      <figure class="apipic"><img src="img/api_user.b67374719e.webp" width="1200" height="340" loading="lazy" decoding="async" alt="꾸다방3 API: 50/51 도감 추가·감소, 500/510 도감 빅추가·빅감소, 100/1000 베이직꾸러미, 222 괴롭히기, 444 산스장 5분, 4444 즉사+전체 선물"></figure>
       <p class="intro">시청자가 후원한 <b>개수</b>에 따라 서버에 바로 이벤트가 일어나요. (아래 숫자 = 후원 개수)</p>
       <div class="plist">
         <div><span class="amt">50 / 500</span><div><h4>도감 추가 / 빅추가</h4><p>채워야 할 도감이 늘어나요. 빅추가는 룰렛이 <b>11회</b> 돌아가요.</p></div></div>
@@ -2050,6 +2053,7 @@ body:not(.is-home) .mini { min-width: 0; }
   <div class="win">
     <div class="win-head"><i class="lamp"></i><div class="plaque"><h2>운영자 API</h2><span class="rib">접속 인원 모두에게</span></div><i class="lamp"></i></div>
     <div class="win-body">
+      <figure class="apipic"><img src="img/api_op.913d94e4c4.webp" width="1200" height="600" loading="lazy" decoding="async" alt="꾸다방3 운영자 API: 333 전체 일반상자, 555 전체 섭주상자(므찐꾸러미), 777 배달부, 888 전체 뚱땡이, 1111 피버타임"></figure>
       <div class="plist">
         <div><span class="amt">333</span><div><h4>전체 일반상자</h4><p>유저 API 100개와 같은 구성.</p></div></div>
         <div><span class="amt">555</span><div><h4>전체 섭주상자 (므찐꾸러미)</h4><p>한 명씩 <b>아이템 · 디버프 중 랜덤 1개</b>가 나와요.</p>
