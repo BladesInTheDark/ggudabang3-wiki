@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ⚠ 빌드 결과물입니다 — 이 파일을 직접 고치지 마세요.
-  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-07 18:19 KST)
+  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-08 02:08 KST)
 -->
 <html lang="ko">
 <head>
@@ -1275,6 +1275,8 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
             <dd>로비 가챠 NPC에 필요 없는 <b>같은 등급 아이템 3개</b>를 넣으면, 같은 등급의 다른 아이템으로 랜덤 교환돼요.</dd>
             <dt>나만의 영지</dt>
             <dd>짐을 안전하게 보관하는 주거 공간이에요. 내 땅은 <b>다른 사람과 공유할 수 없어요</b>(화이트리스트 기능 없음).</dd>
+            <dt>서버 이동 후 10초</dt>
+            <dd>서버 간 데이터를 안전하게 옮기기 위해, 서버를 이동하면 <b>10초 동안</b>은 다른 서버로 다시 이동할 수 없어요.</dd>
             <dt>졸업 = 자동 퇴장</dt>
             <dd>졸업에 성공하면 서버에서 자동으로 퇴장되고, <b>땅을 포함한 모든 아이템</b>이 삭제돼요. 다시 들어오려면 입주비를 다시 내야 해요.</dd>
           </dl>
@@ -1565,9 +1567,11 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
             <li>도감을 1개 제출할 때마다 <b>영역확장권(1칸)</b>이 선물함으로 들어와요.</li>
             <li>단, <b>실드로 제출된 도감</b>엔 영역확장권이 없어요.</li>
             <li>활성 도감 10개를 <b>받기만 해서는</b> 영지가 안 넓어져요 — 제출해야 해요.</li>
-            <li><b>무료 도감 추가 NPC</b>를 클릭해서 <b>도감 추가 룰렛(50개 API) 1회 + 영역확장권 1개</b>를 받는 방법도 있어요. <a class="go" data-go="api" href="#api">API</a></li>
+            <li><b>로비 무료 도감 추가 NPC</b>를 클릭할 때마다 <b>도감 추가 룰렛(50개 API) 1회 + 영역확장권 1개</b>를 받아요(별풍선 없이). <a class="go" data-go="api" href="#api">API</a></li>
+            <li>이 룰렛으로 나온 도감엔 <b>실드 룰렛을 쓸 수 없어요</b> — 꼭 스스로 제출해야 해요.</li>
             <li>영역확장권은 1인당 <b>최대 255개</b>까지만 쓸 수 있어요(첫 칸 포함 최대 256칸).</li>
           </ul>
+          <div class="note" style="margin-top:10px"><b>Q. 들어오면 땅이 1칸인데 어떻게 농사도 짓고 장독대를 설치해요?</b><br>A. 로비의 <b>무료 도감 추가 NPC</b>를 한 번 클릭할 때마다 <b>50개 룰렛 1회(별풍선 없이) + 1칸 확장권</b>을 받아요. 룰렛으로 나온 도감을 직접 제출하면 땅이 계속 넓어져요.</div>
         </div>
       </div>
       <div class="row">
@@ -1590,11 +1594,11 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
     <div class="win-head"><i class="lamp"></i><div class="plaque"><h2>겨울 농사</h2><span class="rib">모두 비닐하우스에서</span></div><i class="lamp"></i></div>
     <div class="win-body">
       <div class="row">
-        <div class="lab"><span class="no">01</span><h3>작물</h3><span class="sub">41종 · 모두 비닐하우스에서 재배</span></div>
+        <div class="lab"><span class="no">01</span><h3>작물</h3><span class="sub">40종 · 모두 비닐하우스에서 재배</span></div>
         <div class="body">
           <p>겨울이라 <b>모든 작물은 비닐하우스에서</b> 재배할 수 있어요. 밖에서 키우는 작물 구분은 없어요.</p>
           <div class="chips" style="margin-top:8px">
-            <span class="chip green">시금치</span><span class="chip green">배추</span><span class="chip green">대파</span><span class="chip green">쪽파</span><span class="chip green">마늘</span><span class="chip green">양파</span><span class="chip green">보리</span><span class="chip green">밀</span><span class="chip green">무</span><span class="chip green">열무</span><span class="chip green">총각무</span><span class="chip green">양배추</span><span class="chip green">부추</span><span class="chip green">벼 이삭</span><span class="chip green">찹쌀 이삭</span><span class="chip green">콩깍지</span><span class="chip green">옥수수</span><span class="chip green">팥</span><span class="chip green">녹두</span><span class="chip green">참깨</span><span class="chip green">들깨</span><span class="chip green">홍고추</span><span class="chip green">청고추</span><span class="chip green">당근</span><span class="chip green">애호박</span><span class="chip green">감자</span><span class="chip green">고구마</span><span class="chip green">오이</span><span class="chip green">고사리</span><span class="chip green">곤드레</span><span class="chip green">도라지</span><span class="chip green">연근</span><span class="chip green">우엉</span><span class="chip green">표고버섯</span><span class="chip green">배</span><span class="chip green">생강</span><span class="chip green">대추</span><span class="chip green">유자</span><span class="chip green">오미자</span><span class="chip green">매실</span><span class="chip green">계피</span>
+            <span class="chip green">시금치</span><span class="chip green">배추</span><span class="chip green">대파</span><span class="chip green">쪽파</span><span class="chip green">마늘</span><span class="chip green">양파</span><span class="chip green">보리</span><span class="chip green">밀</span><span class="chip green">무</span><span class="chip green">열무</span><span class="chip green">총각무</span><span class="chip green">양배추</span><span class="chip green">부추</span><span class="chip green">벼 이삭</span><span class="chip green">찹쌀 이삭</span><span class="chip green">콩깍지</span><span class="chip green">옥수수</span><span class="chip green">팥</span><span class="chip green">녹두</span><span class="chip green">참깨</span><span class="chip green">들깨</span><span class="chip green">홍고추</span><span class="chip green">청고추</span><span class="chip green">당근</span><span class="chip green">애호박</span><span class="chip green">감자</span><span class="chip green">고구마</span><span class="chip green">오이</span><span class="chip green">고사리</span><span class="chip green">곤드레</span><span class="chip green">도라지</span><span class="chip green">연근</span><span class="chip green">우엉</span><span class="chip green">표고버섯</span><span class="chip green">배</span><span class="chip green">생강</span><span class="chip green">대추</span><span class="chip green">유자</span><span class="chip green">오미자</span><span class="chip green">계피</span>
           </div>
         </div>
       </div>
@@ -1603,7 +1607,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
         <div class="body">
           <ul class="dots">
             <li>심은 작물을 캐면(자라는 중이든 다 자랐든) <b>10% 확률</b>로 씨앗이 돌아와요.</li>
-            <li><b>탄 물고기 요리 = 비료</b> — 1% 확률로 물고기 요리가 실패해 탄 물고기 요리로 등장해요. 심어 둔 작물에 우클릭하면 그 1칸이 바로 재배가 가능한 상태로 자라나요.</li>
+            <li><b>탄 요리 = 비료</b> — 1% 확률로 물고기 요리가 실패해 탄 요리로 등장해요. 심어 둔 작물에 우클릭하면 그 1칸이 바로 재배가 가능한 상태로 자라나요.</li>
           </ul>
         </div>
       </div>
@@ -1629,7 +1633,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
           <ul class="dots">
             <li>재료만 있으면 <b>클릭 한 번</b>으로 요리해요.</li>
             <li>같은 재료라도 <b>조리 과정</b>에 따라 다른 요리가 돼요.</li>
-            <li>만들 수 있는 요리는 <b>138종</b>이에요. 아래 <b>레시피 목록</b>을 참고하세요.</li>
+            <li>만들 수 있는 요리는 <b>140종</b>이에요. 아래 <b>레시피 목록</b>을 참고하세요.</li>
             <li>바닐라 마크 음식도 만들고 먹을 수 있지만, 섭취 권장 요리보다 <b>칼로리가 훨씬 높아요</b>.</li>
           </ul>
         </div>
@@ -1657,12 +1661,12 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
             <tr><td class="k">붕어빵 · 찐빵</td><td>중</td><td class="num">+10칸</td><td class="num">+1칸</td><td class="num">+2칸</td><td>포화 버프 5분</td></tr>
             <tr><td class="k">제로국밥</td><td>조리 불가 — 시작 보상 · 가챠샵 · 운영자 API</td><td class="num">+10칸</td><td class="num">+반 칸</td><td class="num">+4칸</td><td>포화 버프 10분</td></tr>
             <tr><td class="k">그 밖의 모든 요리</td><td>상관없음</td><td class="num">+2칸</td><td class="num warn">+3칸</td><td class="dim">—</td><td class="warn">칼로리 주의</td></tr>
-            <tr><td class="k">탄 물고기 요리</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td>농사용 비료</td></tr>
+            <tr><td class="k">탄 요리</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td>농사용 비료</td></tr>
           </table></div>
         </div>
       </div>
       <div class="row full">
-        <div class="lab"><span class="no">04</span><h3>레시피 목록</h3><span class="sub">138종 · 도감에 내는 완성 요리 92종 + 중간 재료 46종</span></div>
+        <div class="lab"><span class="no">04</span><h3>레시피 목록</h3><span class="sub">140종 · 도감에 내는 완성 요리 92종 + 중간 재료 48종</span></div>
         <div class="body">
           <div class="rsearch"><input type="search" id="rcpQ" placeholder="요리나 재료 이름으로 찾기 (예: 액젓, 김치)" aria-label="레시피 검색"><span id="rcpN"></span></div>
           <details class="rcp" open>
@@ -1748,7 +1752,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
               <tr><td class="k">당면 <span class="rk mat">재료</span></td><td>고구마 전분 · 물</td></tr>
               <tr><td class="k">두부 <span class="rk mat">재료</span></td><td>순두부</td></tr>
               <tr><td class="k">소금 <span class="rk mat">재료</span></td><td>물</td></tr>
-              <tr><td class="k">순두부 <span class="rk mat">재료</span></td><td>콩 · 소금 · 물</td></tr>
+              <tr><td class="k">순두부 <span class="rk mat">재료</span></td><td>콩깍지 · 소금 · 물</td></tr>
               <tr><td class="k">찹쌀풀 <span class="rk mat">재료</span></td><td>찹쌀가루 · 물</td></tr>
               <tr><td class="k">팥앙금 <span class="rk mat">재료</span></td><td>팥 · 설탕 · 소금 · 물</td></tr>
             </table></div>
@@ -1768,18 +1772,18 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
               <tr><td class="k">오이소박이 <span class="rk dex">도감</span></td><td>오이 · 부추 · 고춧가루 · 간 마늘 · 액젓 · 소금 · 찹쌀풀</td></tr>
               <tr><td class="k">총각김치 <span class="rk dex">도감</span></td><td>총각 무 · 고춧가루 · 간 마늘 · 간 생강 · 액젓 · 쪽파 · 소금 · 찹쌀풀</td></tr>
               <tr><td class="k">파김치 <span class="rk dex">도감</span></td><td>쪽파 · 고춧가루 · 액젓 · 간 마늘 · 설탕 · 찹쌀풀</td></tr>
-              <tr><td class="k">간장, 된장 <span class="rk mat">재료</span></td><td>메주 · 소금 · 물 <small class="rm">간장과 된장 완성품 생산 방식은 별도 설정 필요</small></td></tr>
+              <tr><td class="k">간장, 된장 <span class="rk mat">재료</span></td><td>메주 · 소금 · 물</td></tr>
               <tr><td class="k">고추장 <span class="rk mat">재료</span></td><td>고춧가루 · 메줏가루 · 찹쌀풀 · 소금</td></tr>
               <tr><td class="k">누룩 <span class="rk mat">재료</span></td><td>밀가루 · 물</td></tr>
               <tr><td class="k">식초 <span class="rk mat">재료</span></td><td>쌀가루 · 누룩 · 물</td></tr>
               <tr><td class="k">액젓 <span class="rk mat">재료</span></td><td>모든 생선 · 소금</td></tr>
               <tr><td class="k">오미자청 <span class="rk mat">재료</span></td><td>오미자 · 설탕</td></tr>
               <tr><td class="k">유자청 <span class="rk mat">재료</span></td><td>유자 · 설탕</td></tr>
-              <tr><td class="k">청국장 <span class="rk mat">재료</span></td><td>콩 · 물</td></tr>
+              <tr><td class="k">청국장 <span class="rk mat">재료</span></td><td>콩깍지</td></tr>
             </table></div>
           </details>
           <details class="rcp">
-            <summary><b>요리제작대</b><span>무치고 말고 섞어요</span><em>20종 · 도감 9</em></summary>
+            <summary><b>요리제작대</b><span>무치고 말고 섞어요</span><em>22종 · 도감 9</em></summary>
             <div class="tblw"><table class="tbl rtbl">
               <tr><th>이름</th><th>재료</th></tr>
               <tr><td class="k">고사리나물 <span class="rk dex">도감</span></td><td>고사리 · 간장 · 참기름</td></tr>
@@ -1792,15 +1796,17 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
               <tr><td class="k">주먹밥 <span class="rk dex">도감</span></td><td>쌀밥 · 김 · 소금 · 참기름</td></tr>
               <tr><td class="k">콩나물무침 <span class="rk dex">도감</span></td><td>콩나물 · 쪽파 · 간 마늘 · 소금 · 참기름</td></tr>
               <tr><td class="k">가래떡 <span class="rk mat">재료</span></td><td>쌀밥</td></tr>
-              <tr><td class="k">들기름 <span class="rk mat">재료</span></td><td>들깨</td></tr>
+              <tr><td class="k">들기름 <span class="rk mat">재료</span></td><td>볶은 들깨</td></tr>
               <tr><td class="k">물 <span class="rk mat">재료</span></td><td>물</td></tr>
               <tr><td class="k">배즙 <span class="rk mat">재료</span></td><td>배</td></tr>
               <tr><td class="k">백단무지 <span class="rk mat">재료</span></td><td>무</td></tr>
               <tr><td class="k">설탕 <span class="rk mat">재료</span></td><td>설탕</td></tr>
-              <tr><td class="k">식용유 <span class="rk mat">재료</span></td><td>콩</td></tr>
+              <tr><td class="k">숙주 <span class="rk mat">재료</span></td><td>녹두 · 물</td></tr>
+              <tr><td class="k">식용유 <span class="rk mat">재료</span></td><td>콩깍지</td></tr>
               <tr><td class="k">얼음 <span class="rk mat">재료</span></td><td>얼음</td></tr>
-              <tr><td class="k">참기름 <span class="rk mat">재료</span></td><td>참깨</td></tr>
+              <tr><td class="k">참기름 <span class="rk mat">재료</span></td><td>볶은 참깨</td></tr>
               <tr><td class="k">초고추장 <span class="rk mat">재료</span></td><td>고추장 · 설탕 · 식초</td></tr>
+              <tr><td class="k">콩나물 <span class="rk mat">재료</span></td><td>콩깍지 · 물</td></tr>
               <tr><td class="k">황태 <span class="rk mat">재료</span></td><td>명태</td></tr>
             </table></div>
           </details>
@@ -1829,7 +1835,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
               <tr><td class="k">고춧가루 <span class="rk mat">재료</span></td><td>홍고추</td></tr>
               <tr><td class="k">다진 생선 <span class="rk mat">재료</span></td><td>모든 생선</td></tr>
               <tr><td class="k">들깨 <span class="rk mat">재료</span></td><td>수확한 들깨 <small class="rm">수확한 들깨를 절구로 가공</small></td></tr>
-              <tr><td class="k">메주 <span class="rk mat">재료</span></td><td>콩 · 물</td></tr>
+              <tr><td class="k">메주 <span class="rk mat">재료</span></td><td>콩깍지 · 물</td></tr>
               <tr><td class="k">메줏가루 <span class="rk mat">재료</span></td><td>메주</td></tr>
               <tr><td class="k">밀가루 <span class="rk mat">재료</span></td><td>밀 이삭</td></tr>
               <tr><td class="k">쌀가루 <span class="rk mat">재료</span></td><td>벼 이삭</td></tr>
@@ -2013,11 +2019,11 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
         </div>
       </div>
       <div class="row">
-        <div class="lab"><span class="no">03</span><h3>곡괭이 토글</h3><span class="sub">철 곡괭이부터</span></div>
+        <div class="lab"><span class="no">03</span><h3>도구 토글</h3><span class="sub">철 도구부터</span></div>
         <div class="body">
-          <p>승급한 <b>철 곡괭이부터</b> <kbd>Shift</kbd> + <kbd>우클릭</kbd>으로 <b>행운 ↔ 섬세한 손길</b>을 바꿀 수 있어요. 다이아 · 네더라이트로 승급해도 유지돼요.</p>
+          <p>승급한 <b>철 도구부터</b>(곡괭이 · 삽 · 도끼 · 괭이) 오른손에 든 채로 <kbd>Shift</kbd> + <kbd>우클릭</kbd>하면 <b>행운 ↔ 섬세한 손길</b>을 바꿀 수 있어요. 다이아 · 네더라이트로 승급해도 유지돼요.</p>
           <ul class="dots">
-            <li>한 곡괭이엔 고른 효과 하나만 켜져요.</li>
+            <li>한 도구엔 고른 효과 하나만 켜져요.</li>
             <li>섬세한 손길 모드일 땐 행운 레벨을 <b>보관</b>했다가, 행운 모드로 돌아오면 그대로 복원돼요.</li>
           </ul>
         </div>
@@ -2285,6 +2291,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
           <ul class="dots">
             <li>홈 → ‘그룹통화’ → 친구와 <b>같은 번호의 방</b>을 골라요. 그룹 <b>1~10</b>, 한 방에 최대 <b>8명</b>.</li>
             <li>목록 아래 화살표로 방을 넘겨요. 로비 · 마을 · 야생 사이를 이동해도 통화가 이어져요.</li>
+            <li>같은 방에 들어가면 바로 연결돼요. 참여자 목록은 볼 수 있지만 <b>누가 말하고 있는지는 알 수 없어요</b>. 꾸다방은 옛날 시대 배경이니까요 &gt;.ㅇ</li>
           </ul>
         </div>
       </div>
