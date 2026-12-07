@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ⚠ 빌드 결과물입니다 — 이 파일을 직접 고치지 마세요.
-  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-07 02:47 KST)
+  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-07 18:19 KST)
 -->
 <html lang="ko">
 <head>
@@ -1396,9 +1396,11 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
         <div class="lab"><span class="no">01</span><h3>비만 단계</h3></div>
         <div class="body">
           <div class="stages">
-            <div class="stage s1"><span class="gauge cal sm" data-v="5"></span><span class="nm">경도비만<small>5칸 이상</small></span><span>허기 닳는 속도 1.5배</span></div>
-            <div class="stage s2"><span class="gauge cal sm" data-v="7"></span><span class="nm">중등도 비만<small>7칸 이상</small></span><span><b>10초에 한 번씩</b> 저절로 점프 — 강제 운동!</span></div>
-            <div class="stage s3"><span class="gauge cal sm" data-v="9"></span><span class="nm">고도 비만<small>9칸 이상</small></span><span><b>20초에 한 번씩</b> 구속 디버프 · <b>1칸 점프 불가</b>(반 블록만 올라가요)</span></div>
+            <div class="stage s1"><span class="gauge cal sm" data-v="5"></span><span class="nm">경도비만<small>5칸부터</small></span><span>달리기·점프 등 활동으로 인한 <b>허기 소모가 1.5배</b>가 돼요.</span></div>
+            <div class="stage s2"><span class="gauge cal sm" data-v="7"></span><span class="nm">중등도 비만<small>7칸부터</small></span><span>지상에서 점프할 수 있는 상태라면 <b>10초마다 1회 강제 점프</b>해요.</span></div>
+            <div class="stage s2"><span class="gauge cal sm" data-v="8"></span><span class="nm">중등도 비만<small>8칸부터</small></span><span>평지에서 일반 점프로 <b>1블록 턱을 오를 수 없어요</b>.</span></div>
+            <div class="stage s3"><span class="gauge cal sm" data-v="9"></span><span class="nm">고도 비만<small>9칸부터</small></span><span><b>20초마다 1초간 경직</b>되어 이동과 점프가 멈춰요.</span></div>
+            <div class="stage s4"><span class="gauge cal sm" data-v="10"></span><span class="nm">고도 비만 · 최대<small>10칸에서</small></span><span>2블록 이상 떨어져 착지하면 반경 2블록 안의 다른 플레이어가 살짝 튀어 올라요. 4블록 이상이면 본인도 <b>30초간 관절 부상</b>을 입어 절뚝거리며 점프할 수 없어요.</span></div>
           </div>
           <p class="note">요리는 대부분 칼로리가 높아요 — 섭취 권장 요리를 빼면 <b>허기 2칸 · 칼로리 3칸</b>. <a class="go" data-go="life" href="#life">요리 표 보기</a></p>
         </div>
@@ -1407,22 +1409,22 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
         <div class="lab"><span class="no">02</span><h3>단계별 수치</h3><span class="sub">칼로리 칸마다 달라져요</span></div>
         <div class="body">
           <div class="fatline" aria-label="칼로리에 따른 체형 변화">
-            <figure><span class="fat" data-lv="0"></span><figcaption><span class="lvb ok">보통</span>1~4칸</figcaption></figure>
-            <figure><span class="fat" data-lv="2"></span><figcaption><span class="lvb l1">경도비만</span>5~6칸</figcaption></figure>
-            <figure><span class="fat" data-lv="4"></span><figcaption><span class="lvb l2">중등도 비만</span>7~8칸</figcaption></figure>
+            <figure><span class="fat" data-lv="0"></span><figcaption><span class="lvb ok">정상</span>0~4.9칸</figcaption></figure>
+            <figure><span class="fat" data-lv="2"></span><figcaption><span class="lvb l1">경도비만</span>5~6.9칸</figcaption></figure>
+            <figure><span class="fat" data-lv="4"></span><figcaption><span class="lvb l2">중등도 비만</span>7~8.9칸</figcaption></figure>
             <figure><span class="fat" data-lv="6"></span><figcaption><span class="lvb l3">고도 비만</span>9~10칸</figcaption></figure>
           </div>
           <p class="fatcap">※ 이미지는 이해를 돕기 위한 예시입니다.</p>
           <div class="tblw"><table class="tbl wide stack fatt">
-            <colgroup><col style="width:10%"><col style="width:26%"><col style="width:15%"><col style="width:12%"><col style="width:12%"><col style="width:25%"></colgroup>
-            <tr><th>칼로리</th><th>단계</th><th>충돌 폭</th><th>이동속도</th><th>점프 힘</th><th>연속 달리기 제한<br>→ 재걷기</th></tr>
-            <tr><td class="k">1~4칸</td><td><span class="lvcell"><span class="fat" data-lv="0"></span><span class="lvb ok">비만 효과 없음</span></span></td><td class="num">0.60블록</td><td class="num">100%</td><td class="num">100%</td><td>비만 제한 없음</td></tr>
-            <tr><td class="k">5칸</td><td><span class="lvcell"><span class="fat" data-lv="1"></span><span class="lvb l1">경도비만</span></span></td><td class="num"><span>0.69블록<small>+15%</small></span></td><td class="num">92%</td><td class="num">92%</td><td>15초 → 2초</td></tr>
-            <tr><td class="k">6칸</td><td><span class="lvcell"><span class="fat" data-lv="2"></span><span class="lvb l1">경도비만</span></span></td><td class="num"><span>0.78블록<small>+30%</small></span></td><td class="num">84%</td><td class="num">84%</td><td>13초 → 3초</td></tr>
-            <tr><td class="k">7칸</td><td><span class="lvcell"><span class="fat" data-lv="3"></span><span class="lvb l2">중등도 비만</span></span></td><td class="num"><span>0.87블록<small>+45%</small></span></td><td class="num">76%</td><td class="num">76%</td><td>11초 → 4초</td></tr>
-            <tr><td class="k">8칸</td><td><span class="lvcell"><span class="fat" data-lv="4"></span><span class="lvb l2">중등도 비만</span></span></td><td class="num"><span>0.96블록<small>+60%</small></span></td><td class="num">68%</td><td class="num">68%</td><td>9초 → 5초</td></tr>
-            <tr class="t-l3"><td class="k">9칸</td><td><span class="lvcell"><span class="fat" data-lv="5"></span><span class="lvb l3">고도 비만</span></span></td><td class="num"><span>1.05블록<small>+75%</small></span></td><td class="num">60%</td><td class="num">60%</td><td>7초 → 6초</td></tr>
-            <tr class="t-l3"><td class="k">10칸</td><td><span class="lvcell"><span class="fat" data-lv="6"></span><span class="lvb l3">고도 비만 · 최대</span></span></td><td class="num"><span>1.14블록<small>+90%</small></span></td><td class="num">52%</td><td class="num">52%</td><td>5초 → 7초</td></tr>
+            <colgroup><col style="width:11%"><col style="width:24%"><col style="width:13%"><col style="width:13%"><col style="width:13%"><col style="width:26%"></colgroup>
+            <tr><th>칼로리 게이지</th><th>상태</th><th>체형 가로폭</th><th>기본 대비<br>이동속도</th><th>일반 점프 높이</th><th>연속 달리기<br>→ 숨참</th></tr>
+            <tr><td class="k">0~4.9칸</td><td><span class="lvcell"><span class="fat" data-lv="0"></span><span class="lvb ok">정상</span></span></td><td class="num">100%</td><td class="num">100%</td><td class="num">1.25블록</td><td>제한 없음</td></tr>
+            <tr><td class="k">5~5.9칸</td><td><span class="lvcell"><span class="fat" data-lv="1"></span><span class="lvb l1">경도비만</span></span></td><td class="num">115%</td><td class="num">92%</td><td class="num">1.18블록</td><td>15초 달리기 → 2초 걷기</td></tr>
+            <tr><td class="k">6~6.9칸</td><td><span class="lvcell"><span class="fat" data-lv="2"></span><span class="lvb l1">경도비만</span></span></td><td class="num">130%</td><td class="num">84%</td><td class="num">1.11블록</td><td>13초 달리기 → 3초 걷기</td></tr>
+            <tr><td class="k">7~7.9칸</td><td><span class="lvcell"><span class="fat" data-lv="3"></span><span class="lvb l2">중등도 비만</span></span></td><td class="num">145%</td><td class="num">76%</td><td class="num">1.04블록</td><td>11초 달리기 → 4초 걷기</td></tr>
+            <tr><td class="k">8~8.9칸</td><td><span class="lvcell"><span class="fat" data-lv="4"></span><span class="lvb l2">중등도 비만</span></span></td><td class="num">160%</td><td class="num">68%</td><td class="num">0.90블록</td><td>9초 달리기 → 5초 걷기</td></tr>
+            <tr class="t-l3"><td class="k">9~9.9칸</td><td><span class="lvcell"><span class="fat" data-lv="5"></span><span class="lvb l3">고도 비만</span></span></td><td class="num">175%</td><td class="num">60%</td><td class="num">0.74블록</td><td>7초 달리기 → 6초 걷기</td></tr>
+            <tr class="t-l3"><td class="k">10칸</td><td><span class="lvcell"><span class="fat" data-lv="6"></span><span class="lvb l3">고도 비만 · 최대</span></span></td><td class="num">190%</td><td class="num">52%</td><td class="num">0.56블록</td><td>5초 달리기 → 7초 걷기</td></tr>
           </table></div>
         </div>
       </div>
