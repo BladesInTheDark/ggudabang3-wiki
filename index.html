@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ⚠ 빌드 결과물입니다 — 이 파일을 직접 고치지 마세요.
-  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-09 00:53 KST)
+  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-09 02:34 KST)
 -->
 <html lang="ko">
 <head>
@@ -1381,7 +1381,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
           <div class="tblw"><table class="tbl wide stack">
             <tr><th>방법</th><th>온기</th><th>칼로리</th><th>얻는 곳/사용방법</th></tr>
             <tr><td class="k">모닥불</td><td>곁에서 쉬면 30초에 걸쳐 온기 최대&nbsp;10칸</td><td class="dim">—</td><td>설치형 — 설치한 뒤 우클릭하면 앉아서 쉬어요(모닥불 중심 5×5 안)</td></tr>
-            <tr><td class="k">횃불</td><td>손에 들고 있는 동안 온기가 2칸 이하로 안 떨어짐</td><td class="dim">—</td><td>휴대형</td></tr>
+            <tr><td class="k">횃불</td><td>손에 들고 있는 동안 온기가 2칸 이하로 안 떨어짐. 이때 횃불은 <b>소모되지 않아요</b></td><td class="dim">—</td><td>휴대형</td></tr>
             <tr><td class="k">핫팩</td><td>우클릭 → 10초에 걸쳐 온기&nbsp;10칸, 30분 동안 안 깎임</td><td class="dim">—</td><td>베이직꾸러미(유저 API) · 가챠샵 · 섭주상자</td></tr>
             <tr><td class="k">커피믹스</td><td>1시간 동안 온기&nbsp;10칸 유지</td><td class="num">+4칸</td><td>자판기 2꾸몬</td></tr>
             <tr><td class="k">생강차</td><td>마시는 즉시 온기&nbsp;+5칸</td><td class="dim">—</td><td>베이직꾸러미(유저 API) · 가챠샵</td></tr>
@@ -1450,6 +1450,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
           <dl class="dl">
             <dt>소화제</dt><dd>먹는 즉시 칼로리 <b>4칸</b> 삭제 <span class="src">자판기 1꾸몬 · 가챠샵</span></dd>
             <dt>므찐소화제</dt><dd>먹는 즉시 칼로리 <b>10칸</b> 삭제 <span class="src">자판기 2꾸몬 · 가챠샵</span></dd>
+            <dt>꾸운자로</dt><dd>사는 즉시 내 칼로리 <b>0칸</b>(아이템으로 나오지 않아요) <span class="src"><kbd>Shift</kbd>+<kbd>F</kbd> API 상점 999캐시 · 운영자 API 999</span></dd>
             <dt>매실차</dt><dd>비만 디버프 30분 해제 <span class="src">베이직꾸러미(유저 API) · 가챠샵</span></dd>
             <dt>산스장 운동</dt><dd>로비 산스장에서 운동하기 — 아래 참고</dd>
           </dl>
@@ -2078,6 +2079,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
             <dt>배달부 납품</dt><dd>세트 메뉴 1건에 난이도별로 <b>중형 꾸몬 주머니(3~5개)</b> 또는 <b>대형 꾸몬 주머니(5~10개)</b> <a class="go" data-go="life" href="#life">배달부</a></dd>
             <dt>시작 보상</dt><dd><b>10꾸몬</b></dd>
             <dt>출석</dt><dd>매일 <b>1꾸몬</b> — 자정마다 초기화</dd>
+            <dt>무료 꾸몬 NPC</dt><dd>로비 <b>출석체크 왼쪽 NPC</b>를 우클릭하면 <b>도감 추가 룰렛 1회 + 소형 꾸몬 주머니 3개</b>. 하루 <b>3회</b>까지.</dd>
             <dt>도감 달성 보상</dt><dd>총 제출 50 · 100 · 200 · 300 · 500 · 700 · 1000개마다 꾸몬 주머니 <a class="go" data-go="dex" href="#dex">도감</a></dd>
             <dt>꾸몬 주머니</dt><dd>열면 <b>소형 1~3개 · 중형 3~5개 · 대형 5~10개</b>. 소형은 베이직꾸러미(유저 API), 대형은 운영자 API 555 섭주상자에서도 나와요. 중형 · 대형은 운영자 API <b>777 배달부</b> 주문을 완료해도 얻을 수 있어요.</dd>
           </dl>
@@ -2163,8 +2165,8 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
       <div class="row">
         <div class="lab"><h3>캐시샵</h3><span class="sub">정해진 개수 말고는</span></div>
         <div class="body">
-          <p>위 개수가 아닌 후원은 전부 <b>캐시샵</b>에 쌓여요(대결이 · 도전미션 포함). 쌓인 캐시로 이렇게 교환할 수 있어요.</p>
-          <div class="chips" style="margin-top:8px"><span class="chip">50 / 500 도감 추가 · 빅추가 룰렛</span><span class="chip">100 / 1000 베이직꾸러미 1개 · 11개</span></div>
+          <p>위 개수가 아닌 후원은 전부 <b>캐시샵</b>에 쌓여요(대결이 · 도전미션 포함). 쌓인 캐시로 <kbd>Shift</kbd> + <kbd>F</kbd> <b>API 상점</b>에서 이렇게 교환할 수 있어요.</p>
+          <div class="chips" style="margin-top:8px"><span class="chip">50 / 500 도감 추가 · 빅추가 룰렛</span><span class="chip">100 / 1000 베이직꾸러미 1개 · 11개</span><span class="chip">999 꾸운자로 — 사는 즉시 내 칼로리 0칸</span></div>
         </div>
       </div>
     </div>
@@ -2173,7 +2175,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
   <div class="win">
     <div class="win-head"><i class="lamp"></i><div class="plaque"><h2>운영자 API</h2><span class="rib">접속 인원 모두에게</span></div><i class="lamp"></i></div>
     <div class="win-body">
-      <figure class="apipic"><img src="img/api_op.6eb7612695.webp" width="1200" height="172" loading="lazy" decoding="async" alt="꾸다방3 운영자 API: 333 전체 꾸러미, 555 전체 므찐꾸러미, 777 배달부, 888 전체 뚱땡이, 1111 피버타임"></figure>
+      <figure class="apipic"><img src="img/api_op.35463fd07e.webp" width="1200" height="163" loading="lazy" decoding="async" alt="꾸다방3 운영자 API: 333 전체 꾸러미, 555 전체 므찐꾸러미, 777 배달부, 888 전체 뚱땡이, 999 꾸운자로, 1111 피버타임"></figure>
       <div class="plist">
         <div><span class="amt">333</span><div><h4>전체 꾸러미</h4><p>유저 API 100개와 같은 구성.</p></div></div>
         <div><span class="amt">555</span><div><h4>전체 므찐꾸러미 (섭주상자)</h4><p>한 명씩 <b>아이템 · 디버프 중 랜덤 1개</b>가 나와요.</p>
@@ -2183,6 +2185,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
         <div><span class="amt">777</span><div><h4>배달부</h4><p>모두에게 랜덤 세트 메뉴 주문서 1장. 12시간 안에 완료하면 난이도 1~3성은 <b>중형</b>, 4~5성은 <b>대형 꾸몬 주머니</b>. 실패해도 패널티 없음. <a class="go" data-go="life" href="#life">배달부</a></p>
         </div></div>
         <div><span class="amt">888</span><div><h4>전체 뚱땡이</h4><p>모두의 칼로리 게이지를 <b>10칸</b>으로 꽉 채워요. <a class="go" data-go="survive" href="#survive">비만 단계</a></p></div></div>
+        <div><span class="amt">999</span><div><h4>꾸운자로</h4><p>지금 접속해 있는 모두의 칼로리가 즉시 <b>0칸</b>이 돼요.</p></div></div>
         <div><span class="amt">1111</span><div><h4>피버타임</h4><p><b>111초 동안</b> 유저 API 도감 추가 · 감소 룰렛이 2배, 운영자 API 배달부 주문서도 2배.</p></div></div>
       </div>
     </div>
@@ -2362,9 +2365,14 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
         <ul class="dots"><li>바뀐 내용 한 줄</li></ul>
       </div>
       -->
-      <div class="empty">
-        <p class="big">아직 기록이 없어요</p>
-        <p>오픈 후 업데이트 내역이 <b>최신 순</b>으로 쌓여요.</p>
+      <div class="pn">
+        <time>26.12.09 <small>(수) 02:10</small></time>
+        <ul class="dots">
+          <li><b>무료 꾸몬 NPC</b> — 로비 출석체크 왼쪽 NPC를 우클릭하면 도감 추가 룰렛 1회와 소형 꾸몬 주머니 3개를 받아요. 첫날은 6회, 다음 날부터 하루 3회까지.</li>
+          <li><b>꾸운자로</b> — <kbd>Shift</kbd> + <kbd>F</kbd> API 상점에서 999캐시로 살 수 있어요. 사는 즉시 내 칼로리가 0칸이 돼요(아이템으로 나오지 않아요). 운영자 API <b>999 꾸운자로</b>도 생겼어요 — 접속해 있는 모두의 칼로리가 즉시 0칸.</li>
+          <li><b>횃불</b> — 온기 유지에 쓰여도 횃불이 소모되지 않아요. 그동안 소모된 횃불은 각자의 <kbd>H</kbd> 선물함으로 차례대로 돌려드려요.</li>
+          <li><b>도감 화면</b> — 도감 안에서 검색할 수 있어요.</li>
+        </ul>
       </div>
     </div>
   </div>
