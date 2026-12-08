@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ⚠ 빌드 결과물입니다 — 이 파일을 직접 고치지 마세요.
-  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-08 05:57 KST)
+  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-08 21:48 KST)
 -->
 <html lang="ko">
 <head>
@@ -265,6 +265,9 @@
   .hudwrap.pic{grid-template-columns:minmax(0,1fr);gap:16px}
   .apipic{margin:0 auto 18px;max-width:860px}
   .apipic img{display:block;width:100%;height:auto}
+  .mapfig{margin:0}
+  .mapfig img{display:block;width:100%;height:auto;border-radius:12px;border:2px solid #c9a46a}
+  .mapfig figcaption{font-size:12px;color:var(--ink2);margin-top:6px}
   .hudimg{position:relative;margin:0;max-width:640px;width:100%}
   .hudimg img{display:block;width:100%;height:auto}
   .hudimg .nb{position:absolute;margin:0;width:30px;height:30px;font-size:16px;font-weight:900;transform:translate(-50%,-50%);z-index:1;
@@ -1339,6 +1342,12 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
               <li><span><b>온기</b> 게이지 10칸</span></li>
             </ol>
           </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lab"><span class="no">03</span><h3>로비 지도</h3><span class="sub">어디에 뭐가 있나</span></div>
+        <div class="body">
+          <figure class="mapfig"><a href="img/lobby.2af63fd630.webp" target="_blank" rel="noopener"><img src="img/lobby.2af63fd630.webp" width="1600" height="841" loading="lazy" decoding="async" alt="꾸다방3 로비맵 지도: 중앙 트리(동물 던전 이동), 명예의 전당, 수상한 연못, 산스장, 대장장이, 일반상점 · 꾸몬 교환 상점, API 교환소, 입주퀴즈 NPC, 작물전시관 · 씨앗상점, 꾸마담 · 도감템 가챠"></a><figcaption>그림을 누르면 크게 볼 수 있어요.</figcaption></figure>
         </div>
       </div>
     </div>
