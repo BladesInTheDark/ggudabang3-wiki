@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ⚠ 빌드 결과물입니다 — 이 파일을 직접 고치지 마세요.
-  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-09 04:12 KST)
+  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-09 18:24 KST)
 -->
 <html lang="ko">
 <head>
@@ -1350,6 +1350,30 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
           <figure class="mapfig"><a href="img/lobby.2af63fd630.webp" target="_blank" rel="noopener"><img src="img/lobby.2af63fd630.webp" width="1600" height="841" loading="lazy" decoding="async" alt="꾸다방3 로비맵 지도: 중앙 트리(동물 던전 이동), 명예의 전당, 수상한 연못, 산스장, 대장장이, 일반상점 · 꾸몬 교환 상점, API 교환소, 입주퀴즈 NPC, 작물전시관 · 씨앗상점, 꾸마담 · 도감템 가챠"></a><figcaption>그림을 누르면 크게 볼 수 있어요.</figcaption></figure>
         </div>
       </div>
+      <div class="row">
+        <div class="lab"><span class="no">04</span><h3>무료 NPC</h3><span class="sub">무료 꾸몬 · 무료 영역</span></div>
+        <div class="body">
+          <figure class="mapfig"><a href="img/npc_free.73089b2bd8.webp" target="_blank" rel="noopener"><img src="img/npc_free.73089b2bd8.webp" width="1200" height="631" loading="lazy" decoding="async" alt="로비 출석체크 앞의 무료 꾸몬 NPC와 무료 영역 NPC"></a><figcaption>그림을 누르면 크게 볼 수 있어요.</figcaption></figure>
+          <dl class="dl" style="margin-top:10px">
+            <dt>무료 꾸몬 NPC</dt><dd>우클릭하면 <b>50개 룰렛 1회 + 소형 꾸몬 주머니 3개</b>. 하루 <b>3회</b>까지.</dd>
+            <dt>무료 영역 NPC</dt><dd>우클릭하면 <b>50개 룰렛 1회 + 영역확장권(1칸)</b>. 횟수 제한 없어요.</dd>
+          </dl>
+          <ul class="dots" style="margin-top:8px">
+            <li>두 NPC 룰렛으로 나온 도감엔 <b>실드 룰렛을 쓸 수 없어요</b>.</li>
+            <li>이 도감은 제출해도 <b>영역확장권이 나오지 않아요</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lab"><span class="no">05</span><h3>호박 교환 NPC</h3><span class="sub">꾸마담 오른쪽</span></div>
+        <div class="body">
+          <figure class="mapfig"><a href="img/npc_pumpkin.4c9a0b490a.webp" target="_blank" rel="noopener"><img src="img/npc_pumpkin.4c9a0b490a.webp" width="1200" height="631" loading="lazy" decoding="async" alt="로비 꾸마담 오른쪽의 호박 교환 NPC와 구리 골렘, 잭오랜턴"></a><figcaption>그림을 누르면 크게 볼 수 있어요.</figcaption></figure>
+          <ul class="dots" style="margin-top:10px">
+            <li><b>구리 블록 1개</b>를 주면 <b>잭오랜턴 1개</b>로 교환해 줘요.</li>
+            <li>잭오랜턴은 도감에 나오는 <b>구리 골렘</b>을 만들 때 필요해요.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1580,11 +1604,11 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
           <ul class="dots">
             <li>첫 칸은 시작 보상 <b>땅문서(1칸)</b>로 열어요.</li>
             <li>도감을 1개 제출할 때마다 <b>영역확장권(1칸)</b>이 선물함으로 들어와요.</li>
-            <li>단, <b>실드로 제출된 도감</b>엔 영역확장권이 없어요.</li>
+            <li>단, <b>실드로 제출된 도감</b>과 <b>무료 꾸몬 · 무료 영역 NPC 룰렛</b>으로 나온 도감엔 영역확장권이 없어요.</li>
             <li>활성 도감 10개를 <b>받기만 해서는</b> 영지가 안 넓어져요 — 제출해야 해요.</li>
             <li>영역확장권은 1인당 <b>최대 255개</b>까지만 쓸 수 있어요(첫 칸 포함 최대 256칸).</li>
           </ul>
-          <div class="note" style="margin-top:10px"><b>Q. 들어오면 땅이 1칸인데 어떻게 농사도 짓고 장독대를 설치해요?</b><br>A. 로비의 <b>무료 도감 추가 NPC</b>를 한 번 클릭할 때마다 <b>50개 룰렛 1회(별풍선 없이) + 1칸 확장권</b>을 받아요. 룰렛으로 나온 도감을 직접 제출하면 땅이 계속 넓어져요.<br>이 룰렛으로 나온 도감엔 <b>실드 룰렛을 쓸 수 없어요</b> — 꼭 스스로 제출해야 해요.</div>
+          <div class="note" style="margin-top:10px"><b>Q. 들어오면 땅이 1칸인데 어떻게 농사도 짓고 장독대를 설치해요?</b><br>A. 로비의 <b>무료 영역 NPC</b>를 우클릭할 때마다 <b>50개 룰렛 1회(별풍선 없이) + 영역확장권(1칸)</b>을 받아요. 횟수 제한이 없어서 원하는 만큼 땅을 넓힐 수 있어요.<br>이 룰렛으로 나온 도감엔 <b>실드 룰렛을 쓸 수 없고</b>, 제출해도 <b>영역확장권은 나오지 않아요</b>. <a class="go" data-go="home" href="#home">무료 NPC</a></div>
         </div>
       </div>
       <div class="row">
@@ -2079,7 +2103,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
             <dt>배달부 납품</dt><dd>세트 메뉴 1건에 난이도별로 <b>중형 꾸몬 주머니(3~5개)</b> 또는 <b>대형 꾸몬 주머니(5~10개)</b> <a class="go" data-go="life" href="#life">배달부</a></dd>
             <dt>시작 보상</dt><dd><b>10꾸몬</b></dd>
             <dt>출석</dt><dd>매일 <b>1꾸몬</b> — 자정마다 초기화</dd>
-            <dt>무료 꾸몬 NPC</dt><dd>로비 <b>출석체크 왼쪽 NPC</b>를 우클릭하면 <b>도감 추가 룰렛 1회 + 소형 꾸몬 주머니 3개</b>. 하루 <b>3회</b>까지.</dd>
+            <dt>무료 꾸몬 NPC</dt><dd>로비 <b>출석체크 왼쪽 NPC</b>를 우클릭하면 <b>50개 룰렛 1회 + 소형 꾸몬 주머니 3개</b>. 하루 <b>3회</b>까지. <a class="go" data-go="home" href="#home">무료 NPC</a></dd>
             <dt>도감 달성 보상</dt><dd>총 제출 50 · 100 · 200 · 300 · 500 · 700 · 1000개마다 꾸몬 주머니 <a class="go" data-go="dex" href="#dex">도감</a></dd>
             <dt>꾸몬 주머니</dt><dd>열면 <b>소형 1~3개 · 중형 3~5개 · 대형 5~10개</b>. 소형은 베이직꾸러미(유저 API), 대형은 운영자 API 555 섭주상자에서도 나와요. 중형 · 대형은 운영자 API <b>777 배달부</b> 주문을 완료해도 얻을 수 있어요.</dd>
           </dl>
@@ -2372,6 +2396,8 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
           <li><b>꾸운자로</b> — <kbd>Shift</kbd> + <kbd>F</kbd> API 상점에서 999캐시로 살 수 있어요. 사는 즉시 내 칼로리가 0칸이 돼요(아이템으로 나오지 않아요). 운영자 API <b>999 꾸운자로</b>도 생겼어요 — 접속해 있는 모두의 칼로리가 즉시 0칸.</li>
           <li><b>횃불</b> — 온기 유지에 쓰여도 횃불이 소모되지 않아요. 그동안 소모된 횃불은 각자의 <kbd>H</kbd> 선물함으로 차례대로 돌려드려요.</li>
           <li><b>도감 화면</b> — 도감 안에서 검색할 수 있어요.</li>
+          <li><b>무료 영역 NPC</b> — 기존 무료 도감 추가 NPC의 이름이 바뀌었어요. 무료 꾸몬 · 무료 영역 NPC 룰렛으로 나온 도감은 실드 룰렛을 쓸 수 없고, 제출해도 영역확장권이 나오지 않아요.</li>
+          <li><b>호박 교환 NPC</b> — 로비 꾸마담 오른쪽에 생겼어요. 구리 블록 1개를 잭오랜턴 1개로 바꿔 줘요(구리 골렘 제작용).</li>
           <li><b>인벤세이브 횟수</b> — <kbd>Shift</kbd> + <kbd>F</kbd> 빠른 메뉴의 마이홈, 장독대 숙성 현황 옆에서 내 인벤세이브 적립 횟수를 볼 수 있어요.</li>
         </ul>
       </div>
