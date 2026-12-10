@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ⚠ 빌드 결과물입니다 — 이 파일을 직접 고치지 마세요.
-  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-10 19:45 KST)
+  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-10 19:54 KST)
 -->
 <html lang="ko">
 <head>
@@ -1342,12 +1342,20 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
               <li><span><b>온기</b> 게이지 10칸</span></li>
             </ol>
           </div>
+          <ul class="dots" style="margin-top:10px">
+            <li>다른 플레이어 머리 위에는 <b>닉네임과 남은 도감 개수</b>가 함께 보여요.</li>
+            <li><b>UI 크기 · 위치 바꾸기</b> — 프로필 · 버프 · 룰렛 같은 HUD는 플레이 중 <kbd>F8</kbd>을 누르고 목록에서 골라요. 마이홈 · 도감 · 상점 같은 메뉴는 그 화면을 연 채로 <kbd>F8</kbd>.</li>
+            <li>드래그로 옮기고 마우스 휠로 <b>25~300%</b> 크기 조절, 방향키로 미세 조정. <kbd>Enter</kbd> 저장 · <kbd>Esc</kbd> 취소 · <b>원위치</b>는 고른 UI만 기본 배치로.</li>
+          </ul>
         </div>
       </div>
       <div class="row">
         <div class="lab"><span class="no">03</span><h3>로비 지도</h3><span class="sub">어디에 뭐가 있나</span></div>
         <div class="body">
           <figure class="mapfig"><a href="img/lobby.2af63fd630.webp" target="_blank" rel="noopener"><img src="img/lobby.2af63fd630.webp" width="1600" height="841" loading="lazy" decoding="async" alt="꾸다방3 로비맵 지도: 중앙 트리(동물 던전 이동), 명예의 전당, 수상한 연못, 산스장, 대장장이, 일반상점 · 꾸몬 교환 상점, API 교환소, 입주퀴즈 NPC, 작물전시관 · 씨앗상점, 꾸마담 · 도감템 가챠"></a><figcaption>그림을 누르면 크게 볼 수 있어요.</figcaption></figure>
+          <dl class="dl" style="margin-top:10px">
+            <dt>고객센터</dt><dd>로비 <b>강화소와 산스장 사이</b>. 운영자가 없는 시간대(주로 오전)에 급한 용무가 있으면 여기 와서 소리를 질러 주세요. 안 급하면 운영자가 다시 지릅니다.</dd>
+          </dl>
         </div>
       </div>
       <div class="row">
@@ -1485,6 +1493,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
         <div class="body">
           <p>로비 산스장 <b>중앙 오픈 구역</b>에서 자유롭게 운동할 수 있어요.</p>
           <ul class="dots" style="margin-top:8px">
+            <li>운동기구를 <b>5분</b> 이용할 때마다 <b>1꾸몬</b>을 받아요. 운동하면 돈 주는 헬스장!</li>
             <li>유저 API <b>444</b>(산스장 5분)로 끌려온 사람은 <b>갇힌 구역 안에서만</b> 움직여요. 산스장에 있는 5분 안에 <b>444개 후원을 추가로 받으면</b> 시간이 누적돼요.</li>
             <li>유저 API <b>445</b>가 오면 산스장 시간이 <b>5분 줄어요</b>. 잔여 시간이 5분 이내면 <b>5초를 남기고</b> 줄어요.</li>
           </ul>
@@ -1644,6 +1653,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
         <div class="body">
           <ul class="dots">
             <li>심은 작물을 캐면(자라는 중이든 다 자랐든) <b>10% 확률</b>로 씨앗이 돌아와요.</li>
+            <li>비닐하우스 농사 영역 <b>가운데 물</b>에는 다른 아이템을 설치할 수 없어요.</li>
             <li><b>탄 요리 = 비료</b> — 1% 확률로 물고기 요리가 실패해 탄 요리로 등장해요. 심어 둔 작물에 우클릭하면 그 1칸이 바로 재배가 가능한 상태로 자라나요.</li>
           </ul>
         </div>
@@ -2103,6 +2113,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
             <dt>배달부 납품</dt><dd>세트 메뉴 1건에 난이도별로 <b>중형 꾸몬 주머니(3~5개)</b> 또는 <b>대형 꾸몬 주머니(5~10개)</b> <a class="go" data-go="life" href="#life">배달부</a></dd>
             <dt>시작 보상</dt><dd><b>10꾸몬</b></dd>
             <dt>출석</dt><dd>매일 <b>1꾸몬</b> — 자정마다 초기화</dd>
+            <dt>산스장 운동</dt><dd>운동기구 <b>5분</b> 이용마다 <b>1꾸몬</b> <a class="go" data-go="survive" href="#survive">산스장</a></dd>
             <dt>무료 꾸몬 NPC</dt><dd>로비 <b>출석체크 왼쪽 NPC</b>를 우클릭하면 <b>50개 룰렛 1회 + 소형 꾸몬 주머니 3개</b>. 하루 <b>3회</b>까지. <a class="go" data-go="home" href="#home">무료 NPC</a></dd>
             <dt>도감 달성 보상</dt><dd>총 제출 50 · 100 · 200 · 300 · 500 · 700 · 1000개마다 꾸몬 주머니 <a class="go" data-go="dex" href="#dex">도감</a></dd>
             <dt>꾸몬 주머니</dt><dd>열면 <b>소형 1~3개 · 중형 3~5개 · 대형 5~10개</b>. 소형은 베이직꾸러미(유저 API), 대형은 운영자 API 555 섭주상자에서도 나와요. 중형 · 대형은 운영자 API <b>777 배달부</b> 주문을 완료해도 얻을 수 있어요. 중형은 <kbd>Shift</kbd> + <kbd>F</kbd> <b>API 상점</b>에서 캐시 <b>300</b>으로도 살 수 있어요.</dd>
