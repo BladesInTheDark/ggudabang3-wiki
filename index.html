@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ⚠ 빌드 결과물입니다 — 이 파일을 직접 고치지 마세요.
-  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-13 10:34 KST)
+  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-13 20:53 KST)
 -->
 <html lang="ko">
 <head>
@@ -2240,6 +2240,11 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
   <div class="win">
     <div class="win-head"><i class="lamp"></i><div class="plaque"><h2>서버 룰</h2><span class="rib">꼭 지켜 주세요</span></div><i class="lamp"></i></div>
     <div class="win-body">
+      <h4 class="rules-h" style="margin-top:0">제재</h4>
+      <ul class="rules" style="margin-bottom:18px">
+        <li><span class="mk x">✕</span><span><span class="rt">룰 위반 시 경고 — <b>경고 누적 3회 시 서버 강퇴</b></span></span></li>
+        <li><span class="mk x">✕</span><span><span class="rt">비방 접속은 <b>적발 즉시 퇴출</b></span><small>예외: 출석 보상, 무료 꾸몬 NPC 보상을 받는 건 괜찮아요.</small></span></li>
+      </ul>
       <div class="aim">
         <h4>☃ 꾸다방 서버의 운영 취지</h4>
         <p>꾸다방은 각자의 방송에서 받은 후원에 대해 직접 노력하는 모습을 보여드리고, 스스로 성장하는 힘을 기르기 위한 서버입니다.</p>
@@ -2250,7 +2255,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
       <h4 class="rules-h">거래</h4>
       <ul class="rules">
         <li><span class="mk x">✕</span><span><span class="rt">플레이어 간 꾸몬(재화) 거래는 모두 금지</span></span></li>
-        <li><span class="mk x">✕</span><span><span class="rt">아이템 거래는 디스코드 <b>자유시장</b> 탭에서만</span><small>그 외의 모든 거래는 금지 — 경고 누적 3회 시 서버 강퇴</small></span></li>
+        <li><span class="mk x">✕</span><span><span class="rt">아이템 거래는 디스코드 <b>자유시장</b> 탭에서만</span><small>그 외의 모든 거래는 금지</small></span></li>
         <li><span class="mk w">!</span><span><span class="rt">서로의 목표 도감 안에 있는 <b>동일 등급 아이템끼리만</b> 거래 가능</span><small>해당 아이템의 하위 재료는 교환 불가. 예) 거래하려는 A와 B의 도감 안에 각자에게 필요한 동일 등급 아이템이 있어야 해요.</small></span></li>
         <li><span class="mk x">✕</span><span><span class="rt">인챈트 아이템 교환 · 대여 · 판매 등 모든 거래 금지</span></span></li>
         <li><span class="mk w">!</span><span><span class="rt">요리 교환은 서로 도감 등록에 필요한 요리만</span><small>운영자 API 배달부 처리를 위한 요리 교환은 금지</small></span></li>
@@ -2268,7 +2273,6 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
         <li><span class="mk w">!</span><span><span class="rt">구리골렘은 본인 영역 지하에서 울타리에 가둔 상태로 제작</span></span></li>
         <li><span class="mk w">!</span><span><span class="rt">위더는 무조건 가둬 놓고 잡기</span><small>잡다가 포기하면 꼭 운영자를 불러 뒤처리를 받으세요. 추천 장소: 엔더 기반암이 있는 곳</small></span></li>
         <li><span class="mk x">✕</span><span><span class="rt">영지 공유 불가능</span><small>내 땅은 나만 — 화이트리스트 기능 없음</small></span></li>
-        <li><span class="mk x">✕</span><span><span class="rt">비방 금지</span></span></li>
         <li><span class="mk w">!</span><span><span class="rt">도전미션 · 대결이 수기 복구 시 피버타임 적용 안 됨</span></span></li>
       </ul>
     </div>
