@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ⚠ 빌드 결과물입니다 — 이 파일을 직접 고치지 마세요.
-  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-14 01:20 KST)
+  원본: src/template.html  →  python build.py  로 다시 만듭니다.  (빌드: 2026-12-14 23:30 KST)
 -->
 <html lang="ko">
 <head>
@@ -1418,7 +1418,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
             <tr><th>방법</th><th>온기</th><th>칼로리</th><th>얻는 곳/사용방법</th></tr>
             <tr><td class="k">모닥불</td><td>곁에서 쉬면 30초에 걸쳐 온기 최대&nbsp;10칸</td><td class="dim">—</td><td>설치형 — 설치한 뒤 우클릭하면 앉아서 쉬어요(모닥불 중심 5×5 안)</td></tr>
             <tr><td class="k">횃불</td><td>손에 들고 있는 동안 온기가 2칸 이하로 안 떨어짐. 이때 횃불은 <b>소모되지 않아요</b></td><td class="dim">—</td><td>휴대형</td></tr>
-            <tr><td class="k">핫팩</td><td>우클릭 → 10초에 걸쳐 온기&nbsp;10칸, 30분 동안 안 깎임</td><td class="dim">—</td><td>베이직꾸러미(유저 API) · 가챠샵 · 섭주상자</td></tr>
+            <tr><td class="k">핫팩</td><td>우클릭 → 10초에 걸쳐 온기&nbsp;10칸, 30분 동안 안 깎임</td><td class="dim">—</td><td>베이직꾸러미(유저 API) · 가챠샵</td></tr>
             <tr><td class="k">커피믹스</td><td>1시간 동안 온기&nbsp;10칸 유지</td><td class="num">+4칸</td><td>자판기 2꾸몬</td></tr>
             <tr><td class="k">생강차</td><td>마시는 즉시 온기&nbsp;+5칸</td><td class="dim">—</td><td>베이직꾸러미(유저 API) · 가챠샵</td></tr>
             <tr><td class="k">제로국밥</td><td>온기&nbsp;+4칸 · 허기&nbsp;+10칸 · 포화&nbsp;10분</td><td class="num">+반 칸</td><td>시작 보상 · 가챠샵 · 운영자 API</td></tr>
@@ -1485,7 +1485,7 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
         <div class="body">
           <dl class="dl">
             <dt>소화제</dt><dd>먹는 즉시 칼로리 <b>4칸</b> 삭제 <span class="src">자판기 1꾸몬 · 가챠샵</span></dd>
-            <dt>므찐소화제</dt><dd>먹는 즉시 칼로리 <b>10칸</b> 삭제 <span class="src">자판기 2꾸몬 · 가챠샵</span></dd>
+            <dt>므찐소화제</dt><dd>먹는 즉시 칼로리 <b>10칸</b> 삭제 <span class="src">자판기 2꾸몬 · 가챠샵 · 섭주상자</span></dd>
             <dt>꾸운자로</dt><dd>사는 즉시 내 칼로리 <b>0칸</b>(아이템으로 나오지 않아요) <span class="src"><kbd>Shift</kbd>+<kbd>F</kbd> API 상점 999캐시 · 운영자 API 999</span></dd>
             <dt>매실차</dt><dd>비만 디버프 30분 해제 <span class="src">베이직꾸러미(유저 API) · 가챠샵</span></dd>
             <dt>산스장 운동</dt><dd>로비 산스장에서 운동하기 — 아래 참고</dd>
@@ -2217,10 +2217,10 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
       <figure class="apipic"><img src="img/api_op.35463fd07e.webp" width="1200" height="163" loading="lazy" decoding="async" alt="꾸다방3 운영자 API: 333 전체 꾸러미, 555 전체 므찐꾸러미, 777 배달부, 888 전체 뚱땡이, 999 꾸운자로, 1111 피버타임"></figure>
       <div class="plist">
         <div><span class="amt">333</span><div><h4>전체 꾸러미</h4><p>유저 API 100개와 같은 구성.</p></div></div>
-        <div><span class="amt">555</span><div><h4>전체 므찐꾸러미 (섭주상자)</h4><p>한 명씩 <b>아이템 · 디버프 중 랜덤 1개</b>가 나와요.</p>
-          <div class="chips" style="margin-top:8px"><span class="chip">제로국밥 ×3</span><span class="chip">대형 꾸몬 주머니</span><span class="chip">수리키트 50% ×3</span><span class="chip">강화권 ×2</span><span class="chip">장거리 이동권 (3000~5000m) ×3</span><span class="chip">매실차</span><span class="chip">생강차</span><span class="chip">겉날개 시간 추가권</span><span class="chip">동물 던전 입장권 ×2</span><span class="chip">인벤세이브 ×2</span><span class="chip">하락방지권</span><span class="chip">마스크</span><span class="chip">핫팩</span></div>
+        <div><span class="amt">555</span><div><h4>전체 므찐꾸러미 (섭주상자)</h4><p>한 명씩 <b>아이템 · 디버프 중 랜덤 1개</b>가 나와요. 확률은 비공개예요.</p>
+          <div class="chips" style="margin-top:8px"><span class="chip">제로국밥 ×10</span><span class="chip">대형 꾸몬 주머니 ×2</span><span class="chip">인벤세이브 ×2</span><span class="chip">장거리 이동권 (3000~5000m) ×3</span><span class="chip">수리키트 50% ×5</span><span class="chip">강화권 ×3</span><span class="chip">하락방지권</span><span class="chip">므찐소화제 ×3</span><span class="chip">겉날개 시간 추가권 ×3</span><span class="chip">셜커상자</span><span class="chip">동물 던전 입장권 ×3</span></div>
           <ul class="dots" style="margin-top:10px"><li><span class="warn">[디버프]</span> 식폭행 — 2분 동안 30초마다 배고픔 2칸씩 감소</li><li><span class="warn">[디버프]</span> 꾸로나 유행 — 아래 참고</li><li><span class="warn">[디버프]</span> 고드름 폭격 — 머리 위로 고드름 2초마다 3번(확정 명중, 1번에 온기 −2.5칸)</li></ul>
-          <div class="note" style="margin-top:10px"><b>꾸로나 유행</b><ul class="dots" style="margin-top:6px"><li>섭주상자에서 꾸로나 유행이 걸리면, <b>3명 이상이 16칸 안에 모여 있을 때</b> 본인이 <b>독감</b> 상태가 돼요(운영자 포함). <a class="go" data-go="survive" href="#survive">단계별 증상</a></li><li><b>마스크</b>를 쓰면 꾸로나 발병 조건을 <b>1번</b> 막아 줘요 — 3명 이상 모였을 때 <b>30초간 실드</b>.</li><li>마스크는 시작 보상으로 1개 받고, 베이직꾸러미 · 가챠샵 · 섭주상자에서도 나와요.</li></ul></div></div></div>
+          <div class="note" style="margin-top:10px"><b>꾸로나 유행</b><ul class="dots" style="margin-top:6px"><li>섭주상자에서 꾸로나 유행이 걸리면, <b>3명 이상이 16칸 안에 모여 있을 때</b> 본인이 <b>독감</b> 상태가 돼요(운영자 포함). <a class="go" data-go="survive" href="#survive">단계별 증상</a></li><li><b>마스크</b>를 쓰면 꾸로나 발병 조건을 <b>1번</b> 막아 줘요 — 3명 이상 모였을 때 <b>30초간 실드</b>.</li><li>마스크는 시작 보상으로 1개 받고, 베이직꾸러미 · 가챠샵에서도 나와요.</li></ul></div></div></div>
         <div><span class="amt">777</span><div><h4>배달부</h4><p>모두에게 랜덤 세트 메뉴 주문서 1장. 12시간 안에 완료하면 난이도 1~3성은 <b>중형</b>, 4~5성은 <b>대형 꾸몬 주머니</b>. 실패해도 패널티 없음. <a class="go" data-go="life" href="#life">배달부</a></p>
         </div></div>
         <div><span class="amt">888</span><div><h4>전체 뚱땡이</h4><p>모두의 칼로리 게이지를 <b>10칸</b>으로 꽉 채워요. <a class="go" data-go="survive" href="#survive">비만 단계</a></p></div></div>
@@ -2408,6 +2408,12 @@ details.grade.g1{--gc:#b9ada2} details.grade.g2{--gc:#3f8f46} details.grade.g3{-
         <ul class="dots"><li>바뀐 내용 한 줄</li></ul>
       </div>
       -->
+      <div class="pn">
+        <time>26.12.14 <small>(월)</small></time>
+        <ul class="dots">
+          <li><b>555 섭주상자(므찐꾸러미)</b> — 나오는 항목과 확률이 조금 바뀌었어요(확률은 비공개). 바뀐 목록은 <a class="go" data-go="api" href="#api">API</a> 탭에서 볼 수 있어요.</li>
+        </ul>
+      </div>
       <div class="pn">
         <time>26.12.10 <small>(목)</small></time>
         <ul class="dots">
